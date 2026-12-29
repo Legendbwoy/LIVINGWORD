@@ -9,6 +9,9 @@
         @else
             <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(200,138,43,0.28),transparent_55%),radial-gradient(circle_at_15%_85%,rgba(139,21,0,0.22),transparent_50%),linear-gradient(135deg,#0B1220_0%,#142238_60%,#1B283C_100%)]"></div>
         @endif
+        @if(!empty($siteSettings['hero_speaker_image']))
+            <img src="{{ asset('storage/' . $siteSettings['hero_speaker_image']) }}" alt="Ministry Speaker" class="hidden lg:block absolute bottom-0 left-1/2 -translate-x-1/4 h-[92%] max-h-[540px] w-auto object-contain pointer-events-none select-none drop-shadow-2xl opacity-95">
+        @endif
         <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-12 gap-12 items-center">
             <div class="lg:col-span-7 space-y-6">
                 @if(!empty($siteSettings['hero_badge']))

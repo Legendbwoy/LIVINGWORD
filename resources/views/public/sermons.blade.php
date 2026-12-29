@@ -66,11 +66,18 @@
                     <p class="text-xs text-slate-blue font-medium mb-3">{{ $sermon->speaker }} @if($sermon->scripture) • {{ $sermon->scripture }} @endif</p>
                     <p class="text-sm text-slate-blue/80 line-clamp-3">{{ $sermon->description }}</p>
                 </div>
-                <div class="mt-5 pt-4 border-t border-navy/10 flex items-center justify-between text-xs text-slate-blue">
-                    <span>Duration: {{ $sermon->duration ?? 'Audio/Video' }}</span>
-                    @if($sermon->video_url)
-                        <a href="{{ $sermon->video_url }}" target="_blank" class="font-semibold text-gold-dark hover:underline">Watch / Listen &rarr;</a>
+                <div class="mt-5 pt-4 border-t border-navy/10 space-y-3">
+                    @if($sermon->audio_path)
+                        <audio controls class="w-full h-9">
+                            <source src="{{ str_starts_with($sermon->audio_path, 'http') ? $sermon->audio_path : asset('storage/' . $sermon->audio_path) }}">
+                        </audio>
                     @endif
+                    <div class="flex items-center justify-between text-xs text-slate-blue">
+                        <span>Duration: {{ $sermon->duration ?? 'Audio/Video' }}</span>
+                        @if($sermon->video_url)
+                            <a href="{{ $sermon->video_url }}" target="_blank" class="font-semibold text-gold-dark hover:underline">Watch Video &rarr;</a>
+                        @endif
+                    </div>
                 </div>
             </div>
         @empty

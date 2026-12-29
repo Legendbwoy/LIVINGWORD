@@ -121,11 +121,12 @@
 
     <main class="flex-1">
         @if(session('success'))
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
-                <div class="bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-3 rounded-lg text-sm">
-                    {{ session('success') }}
-                </div>
+            <div id="toast-success" class="fixed bottom-5 right-5 z-50 max-w-sm bg-[#0B1220] text-white border border-gold/40 px-4 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 text-sm">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                <span class="flex-1">{{ session('success') }}</span>
+                <button type="button" onclick="this.parentElement.remove()" class="text-white/60 hover:text-white text-lg leading-none">&times;</button>
             </div>
+            <script>setTimeout(() => document.getElementById('toast-success')?.remove(), 5000);</script>
         @endif
         @yield('content')
     </main>

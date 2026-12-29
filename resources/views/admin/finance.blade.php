@@ -66,7 +66,13 @@
                         </span>
                     </td>
                     <td class="px-4 py-3 text-xs font-mono">
-                        {{ $p->receipt?->receipt_number ?? '—' }}
+                        @if($p->receipt)
+                            <a href="{{ route('member.receipt', $p->receipt) }}" class="text-gold-dark font-semibold hover:underline">
+                                {{ $p->receipt->receipt_number }}
+                            </a>
+                        @else
+                            —
+                        @endif
                         @if($p->journalEntry)
                             <div class="text-slate-blue/70">{{ $p->journalEntry->reference }} (Balanced)</div>
                         @endif

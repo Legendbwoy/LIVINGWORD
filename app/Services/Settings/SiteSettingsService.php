@@ -31,6 +31,7 @@ class SiteSettingsService
             'hero_secondary_cta_text' => 'Upcoming Programs',
             'hero_secondary_cta_url' => '/programs',
             'hero_bg_image' => null,
+            'hero_speaker_image' => null,
 
             'about_vision' => 'A digital home for spiritual growth, fellowship, transformation, and ministry administration — equipping believers to grow into the fullness of Christ.',
             'about_banner_image' => null,

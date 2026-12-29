@@ -34,6 +34,7 @@
                     <input type="checkbox" name="remember" class="rounded border-navy/30 text-gold focus:ring-gold">
                     <span>Remember me</span>
                 </label>
+                <a href="{{ route('password.request') }}" class="text-xs font-semibold text-gold-dark hover:underline">Forgot password?</a>
             </div>
             <button type="submit" class="w-full bg-navy hover:bg-slate-blue text-white font-semibold py-3 rounded-lg transition shadow-sm">
                 Sign In to Portal

@@ -26,7 +26,15 @@
                     <td class="px-5 py-3.5 uppercase text-xs">{{ str_replace('_', ' ', $p->payment_method) }}</td>
                     <td class="px-5 py-3.5 font-bold text-navy">{{ $p->amount_formatted }}</td>
                     <td class="px-5 py-3.5"><span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-xs uppercase">{{ $p->verification_status }}</span></td>
-                    <td class="px-5 py-3.5 font-mono text-xs">{{ $p->receipt?->receipt_number ?? 'Pending' }}</td>
+                    <td class="px-5 py-3.5 font-mono text-xs">
+                        @if($p->receipt)
+                            <a href="{{ route('member.receipt', $p->receipt) }}" class="text-gold-dark font-semibold hover:underline">
+                                {{ $p->receipt->receipt_number }} &rarr;
+                            </a>
+                        @else
+                            Pending
+                        @endif
+                    </td>
                 </tr>
             @empty
                 <tr><td colspan="6" class="px-5 py-8 text-center text-slate-blue/70">No giving records found.</td></tr>

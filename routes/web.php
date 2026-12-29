@@ -24,6 +24,10 @@ Route::post('/contact', [PublicController::class, 'sendContact'])->middleware('t
 Route::middleware('guest')->group(function () {
     Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
     Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1')->name('login.post');
+    Route::get('/forgot-password', [AuthController::class, 'showForgotPassword'])->name('password.request');
+    Route::post('/forgot-password', [AuthController::class, 'sendResetLink'])->middleware('throttle:10,1')->name('password.email');
+    Route::get('/reset-password/{token}', [AuthController::class, 'showResetPassword'])->name('password.reset');
+    Route::post('/reset-password', [AuthController::class, 'resetPassword'])->middleware('throttle:10,1')->name('password.update');
     Route::get('/activate/{token}', [AuthController::class, 'showActivate'])->name('activate');
     Route::post('/activate/{token}', [AuthController::class, 'activate'])->middleware('throttle:10,1')->name('activate.post');
 });
@@ -40,6 +44,7 @@ Route::middleware('auth')->group(function () {
     Route::get('/meetings/{meeting}/join', [MemberPortalController::class, 'joinMeeting'])->name('member.meetings.join');
 
     Route::get('/community/{conversation?}', [MemberPortalController::class, 'community'])->name('member.community');
+    Route::get('/community/{conversation}/messages', [MemberPortalController::class, 'fetchMessages'])->name('member.community.messages');
     Route::post('/community/{conversation}/send', [MemberPortalController::class, 'sendMessage'])->name('member.community.send');
     Route::post('/community/direct/start', [MemberPortalController::class, 'startDirectMessage'])->name('member.community.direct');
 
@@ -47,7 +52,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/prayer-requests', [MemberPortalController::class, 'storePrayerRequest'])->name('member.prayer.store');
 
     Route::get('/giving', [MemberPortalController::class, 'giving'])->name('member.giving');
+    Route::get('/giving/receipts/{receipt}', [MemberPortalController::class, 'showReceipt'])->name('member.receipt');
     Route::get('/attendance', [MemberPortalController::class, 'attendance'])->name('member.attendance');
+    Route::get('/attendance/checkin/{session}/{token}', [MemberPortalController::class, 'qrCheckin'])->name('member.attendance.qr');
 });
 
 // Administration & Leadership Console
@@ -112,6 +119,7 @@ Route::prefix('admin')
             Route::put('/attendance/{session}', [AdminController::class, 'updateAttendanceSession'])->name('attendance.update');
             Route::delete('/attendance/{session}', [AdminController::class, 'destroyAttendanceSession'])->name('attendance.destroy');
             Route::post('/attendance/{session}/record', [AdminController::class, 'recordAttendance'])->name('attendance.record');
+            Route::post('/attendance/{session}/qr', [AdminController::class, 'generateAttendanceQr'])->name('attendance.qr');
             Route::delete('/attendance-records/{record}', [AdminController::class, 'destroyAttendanceRecord'])->name('attendance.record.destroy');
         });
 

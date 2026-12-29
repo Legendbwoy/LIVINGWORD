@@ -93,9 +93,12 @@
 
         <main class="flex-1 p-6 lg:p-8 max-w-7xl w-full mx-auto">
             @if(session('success'))
-                <div class="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-900 px-4 py-3 rounded-lg text-sm">
-                    {{ session('success') }}
+                <div id="portal-toast-success" class="fixed bottom-5 right-5 z-50 max-w-sm bg-[#0B1220] text-white border border-gold/40 px-4 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 text-sm">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+                    <span class="flex-1">{{ session('success') }}</span>
+                    <button type="button" onclick="this.parentElement.remove()" class="text-white/60 hover:text-white text-lg leading-none">&times;</button>
                 </div>
+                <script>setTimeout(() => document.getElementById('portal-toast-success')?.remove(), 5000);</script>
             @endif
             @if($errors->any())
                 <div class="mb-6 bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-lg text-sm">

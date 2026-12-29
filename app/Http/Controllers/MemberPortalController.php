@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Announcement;
+use App\Models\AttendanceRecord;
+use App\Models\AttendanceSession;
 use App\Models\Conversation;
 use App\Models\Meeting;
 use App\Models\MeetingAttendance;
@@ -11,6 +13,7 @@ use App\Models\Message;
 use App\Models\PrayerRequest;
 use App\Models\Program;
 use App\Models\ProgramRegistration;
+use App\Models\Receipt;
 use App\Services\Meetings\MeetingProviderInterface;
 use App\Services\Themes\ThemeActivationService;
 use Illuminate\Http\Request;
@@ -160,6 +163,31 @@ class MemberPortalController extends Controller
         return redirect()->route('member.community', $conversation);
     }
 
+    public function fetchMessages(Conversation $conversation)
+    {
+        $user = Auth::user();
+        abort_unless($conversation->isAccessibleBy($user), 403);
+
+        $messages = $conversation->messages()
+            ->with('sender:id,name')
+            ->latest()
+            ->limit(50)
+            ->get()
+            ->reverse()
+            ->values()
+            ->map(fn (Message $m) => [
+                'id' => $m->id,
+                'sender_id' => $m->sender_user_id,
+                'sender_name' => $m->sender->name,
+                'body' => $m->body,
+                'message_type' => $m->message_type,
+                'time' => $m->created_at->timezone('Africa/Accra')->format('M j, g:i A'),
+                'is_mine' => $m->sender_user_id === $user->id,
+            ]);
+
+        return response()->json(['messages' => $messages]);
+    }
+
     public function startDirectMessage(Request $request)
     {
         $user = Auth::user();
@@ -249,5 +277,40 @@ class MemberPortalController extends Controller
             : collect();
 
         return view('member.attendance', compact('records'));
+    }
+
+    public function qrCheckin(AttendanceSession $session, string $token)
+    {
+        $user = Auth::user();
+        $member = $user->member;
+        abort_unless($member, 403, 'A linked member profile is required for check-in.');
+
+        if ($session->status !== 'open' || !$session->checkin_token_hash || !hash_equals($session->checkin_token_hash, hash('sha256', $token))) {
+            return redirect()->route('member.attendance')->withErrors(['qr' => 'Invalid or expired QR check-in code.']);
+        }
+
+        AttendanceRecord::firstOrCreate(
+            ['attendance_session_id' => $session->id, 'member_id' => $member->id],
+            [
+                'checkin_at' => now(),
+                'recorded_by' => $user->id,
+                'recording_method' => 'qr',
+                'verification_status' => 'verified',
+            ]
+        );
+
+        return redirect()->route('member.attendance')->with('success', "Checked in to {$session->session_name} via QR!");
+    }
+
+    public function showReceipt(Receipt $receipt)
+    {
+        $user = Auth::user();
+        $payment = $receipt->payment()->with(['member', 'category'])->firstOrFail();
+
+        if (!$user->isStaffOrAdmin() && $payment->member_id !== $user->member?->id) {
+            abort(403, 'You are not authorized to view this receipt.');
+        }
+
+        return view('member.receipt', compact('receipt', 'payment'));
     }
 }

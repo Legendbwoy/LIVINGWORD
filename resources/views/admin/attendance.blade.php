@@ -40,6 +40,10 @@
                         </select>
                         <button type="submit" class="bg-gold text-white text-xs font-semibold px-3 py-1.5 rounded-lg">Mark Present</button>
                     </form>
+                    <form method="POST" action="{{ route('admin.attendance.qr', $s) }}">
+                        @csrf
+                        <button type="submit" class="bg-navy text-white text-xs font-semibold px-3 py-1.5 rounded-lg">QR Check-In</button>
+                    </form>
                     <form method="POST" action="{{ route('admin.attendance.destroy', $s) }}" onsubmit="return confirm('Delete session?')">
                         @csrf
                         @method('DELETE')
@@ -47,6 +51,15 @@
                     </form>
                 </div>
             </div>
+            @if(session('qr_url_' . $s->id))
+                <div class="my-3 p-4 rounded-xl bg-offwhite border border-gold/40 flex flex-wrap items-center gap-4">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data={{ urlencode(session('qr_url_' . $s->id)) }}" alt="Session QR Code" class="rounded-lg border bg-white p-1">
+                    <div class="text-xs space-y-1">
+                        <div class="font-bold text-navy uppercase">Event Check-In QR Ready</div>
+                        <div class="text-slate-blue/80 break-all"><code>{{ session('qr_url_' . $s->id) }}</code></div>
+                    </div>
+                </div>
+            @endif
             @if($s->records->isNotEmpty())
                 <div class="pt-3 border-t border-navy/10 flex flex-wrap gap-2">
                     @foreach($s->records as $rec)

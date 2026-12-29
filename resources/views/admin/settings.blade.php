@@ -102,14 +102,26 @@
                 <label class="block text-xs font-semibold text-navy mb-1">Secondary Button URL</label>
                 <input type="text" name="hero_secondary_cta_url" value="{{ old('hero_secondary_cta_url', $current['hero_secondary_cta_url']) }}" class="w-full rounded-lg border border-navy/20 px-3 py-2 text-sm">
             </div>
-            <div class="sm:col-span-2">
+            <div>
                 <label class="block text-xs font-semibold text-navy mb-1">Hero Background Image</label>
-                <input type="file" name="hero_bg_file" accept="image/*" class="text-xs border border-navy/20 rounded-lg p-1.5">
+                <input type="file" name="hero_bg_file" accept="image/*" class="text-xs border border-navy/20 rounded-lg p-1.5 w-full">
                 @if($current['hero_bg_image'])
                     <div class="mt-2 flex items-center gap-3">
                         <img src="{{ asset('storage/' . $current['hero_bg_image']) }}" alt="Hero BG" class="h-16 rounded border object-cover">
                         <label class="text-xs text-red-700 inline-flex items-center gap-1">
-                            <input type="checkbox" name="remove_hero_bg" value="1"> Remove hero background
+                            <input type="checkbox" name="remove_hero_bg" value="1"> Remove background
+                        </label>
+                    </div>
+                @endif
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-navy mb-1">Hero Speaker Cutout Image (Optional PNG)</label>
+                <input type="file" name="hero_speaker_file" accept="image/*" class="text-xs border border-navy/20 rounded-lg p-1.5 w-full">
+                @if(!empty($current['hero_speaker_image']))
+                    <div class="mt-2 flex items-center gap-3">
+                        <img src="{{ asset('storage/' . $current['hero_speaker_image']) }}" alt="Hero Speaker" class="h-16 rounded border object-contain bg-navy/5">
+                        <label class="text-xs text-red-700 inline-flex items-center gap-1">
+                            <input type="checkbox" name="remove_hero_speaker" value="1"> Remove speaker image
                         </label>
                     </div>
                 @endif

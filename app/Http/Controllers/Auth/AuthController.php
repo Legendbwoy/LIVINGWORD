@@ -4,9 +4,13 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
+use App\Models\User;
 use App\Services\Membership\InvitationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class AuthController extends Controller
 {
@@ -84,5 +88,54 @@ class AuthController extends Controller
         Auth::login($user);
 
         return redirect()->route('member.dashboard')->with('success', 'Welcome to LIVINGWORD MINISTRY! Your member account is now active.');
+    }
+
+    public function showForgotPassword()
+    {
+        return view('auth.forgot-password');
+    }
+
+    public function sendResetLink(Request $request)
+    {
+        $data = $request->validate(['email' => ['required', 'email']]);
+        $user = User::where('email', $data['email'])->first();
+
+        if ($user) {
+            $token = Str::random(48);
+            DB::table('password_reset_tokens')->updateOrInsert(
+                ['email' => $user->email],
+                ['token' => Hash::make($token), 'created_at' => now()]
+            );
+            AuditLog::record('auth.password_reset_requested', $user);
+        }
+
+        return back()->with('success', 'If an account matches that email, password reset instructions have been generated.');
+    }
+
+    public function showResetPassword(Request $request, string $token)
+    {
+        return view('auth.reset-password', ['token' => $token, 'email' => $request->query('email')]);
+    }
+
+    public function resetPassword(Request $request)
+    {
+        $data = $request->validate([
+            'token' => ['required', 'string'],
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
+        ]);
+
+        $record = DB::table('password_reset_tokens')->where('email', $data['email'])->first();
+        if (!$record || !Hash::check($data['token'], $record->token)) {
+            return back()->withErrors(['email' => 'Invalid or expired password reset token.']);
+        }
+
+        $user = User::where('email', $data['email'])->firstOrFail();
+        $user->update(['password' => Hash::make($data['password'])]);
+        DB::table('password_reset_tokens')->where('email', $data['email'])->delete();
+
+        AuditLog::record('auth.password_reset_completed', $user);
+
+        return redirect()->route('login')->with('success', 'Your password has been reset. You may now sign in.');
     }
 }

@@ -595,6 +595,15 @@ class AdminController extends Controller
         return back()->with('success', 'Attendance record removed.');
     }
 
+    public function generateAttendanceQr(AttendanceSession $session)
+    {
+        $plainToken = Str::random(32);
+        $session->update(['checkin_token_hash' => hash('sha256', $plainToken)]);
+        $qrUrl = route('member.attendance.qr', ['session' => $session->id, 'token' => $plainToken]);
+
+        return back()->with('qr_url_' . $session->id, $qrUrl)->with('success', "QR Check-In link generated for {$session->session_name}.");
+    }
+
     // --- SERMONS & MEETINGS ---
     public function sermons()
     {
@@ -866,15 +875,17 @@ class AdminController extends Controller
             'jitsi_domain' => ['required', 'url', 'max:255'],
             'logo_file' => ['nullable', 'image', 'max:2048'],
             'hero_bg_file' => ['nullable', 'image', 'max:5120'],
+            'hero_speaker_file' => ['nullable', 'image', 'max:5120'],
             'about_banner_file' => ['nullable', 'image', 'max:5120'],
         ]);
 
-        $payload = collect($data)->except(['logo_file', 'hero_bg_file', 'about_banner_file'])->toArray();
+        $payload = collect($data)->except(['logo_file', 'hero_bg_file', 'hero_speaker_file', 'about_banner_file'])->toArray();
         $payload['announcement_enabled'] = $request->boolean('announcement_enabled') ? '1' : '0';
 
         $imageMap = [
             'logo_file' => ['key' => 'logo_path', 'remove' => 'remove_logo'],
             'hero_bg_file' => ['key' => 'hero_bg_image', 'remove' => 'remove_hero_bg'],
+            'hero_speaker_file' => ['key' => 'hero_speaker_image', 'remove' => 'remove_hero_speaker'],
             'about_banner_file' => ['key' => 'about_banner_image', 'remove' => 'remove_about_banner'],
         ];
 

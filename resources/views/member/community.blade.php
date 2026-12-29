@@ -50,7 +50,7 @@
                 </div>
             </div>
 
-            <div class="flex-1 p-6 space-y-4 overflow-y-auto max-h-[420px]">
+            <div id="chat-messages-feed" class="flex-1 p-6 space-y-4 overflow-y-auto max-h-[420px]">
                 @forelse($messages as $msg)
                     <div class="flex flex-col {{ $msg->sender_user_id === auth()->id() ? 'items-end' : 'items-start' }}">
                         <div class="text-[11px] text-slate-blue/70 mb-1">
@@ -73,6 +73,29 @@
                     Send
                 </button>
             </form>
+            <script>
+                (function () {
+                    const feed = document.getElementById('chat-messages-feed');
+                    if (feed) feed.scrollTop = feed.scrollHeight;
+                    setInterval(async () => {
+                        try {
+                            const res = await fetch('{{ route('member.community.messages', $conversation) }}', { headers: { 'Accept': 'application/json' } });
+                            if (!res.ok) return;
+                            const data = await res.json();
+                            if (!data.messages || data.messages.length === 0) return;
+                            const atBottom = feed.scrollHeight - feed.scrollTop - feed.clientHeight < 60;
+                            feed.innerHTML = data.messages.map(m => {
+                                const align = m.is_mine ? 'items-end' : 'items-start';
+                                const bubble = m.is_mine ? 'bg-navy text-white' : (m.message_type === 'announcement' ? 'bg-gold/15 border border-gold/40 text-navy' : 'bg-offwhite text-navy');
+                                const div = document.createElement('div');
+                                div.textContent = m.body;
+                                return `<div class="flex flex-col ${align}"><div class="text-[11px] text-slate-blue/70 mb-1"><strong>${m.sender_name}</strong> • ${m.time}</div><div class="max-w-lg rounded-2xl px-4 py-2.5 text-sm ${bubble}">${div.innerHTML}</div></div>`;
+                            }).join('');
+                            if (atBottom) feed.scrollTop = feed.scrollHeight;
+                        } catch (e) {}
+                    }, 4000);
+                })();
+            </script>
         @else
             <div class="p-10 text-center text-slate-blue/70">Select a conversation to begin chatting.</div>
         @endif
