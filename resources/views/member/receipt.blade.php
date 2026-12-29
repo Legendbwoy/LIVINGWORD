@@ -25,7 +25,7 @@
         <div class="bg-white rounded-2xl border border-navy/15 p-8 sm:p-10 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-navy/10">
                 <div class="flex items-center gap-3">
-                    <img src="{{ asset('storage/site-branding/livingword-logo-stacked.png') }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-16 w-auto object-contain">
+                    <img src="{{ asset('images/livingword-logo-stacked.png') }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-16 w-auto object-contain">
                     <div>
                         <div class="font-display font-extrabold text-lg text-navy">{{ $siteSettings['ministry_name'] }}</div>
                         <div class="text-xs text-gold-dark uppercase tracking-widest">{{ $siteSettings['ministry_slogan'] }}</div>

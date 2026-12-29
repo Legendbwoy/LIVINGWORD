@@ -6,7 +6,7 @@
 <div class="max-w-md mx-auto px-4 py-16">
     <div class="bg-white rounded-2xl border border-navy/10 shadow-xl p-8">
         <div class="text-center mb-8">
-            <img src="{{ asset('storage/site-branding/livingword-logo-stacked.png') }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-32 w-auto mx-auto mb-4 object-contain">
+            <img src="{{ asset('images/livingword-logo-stacked.png') }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-32 w-auto mx-auto mb-4 object-contain">
             <h1 class="font-display font-extrabold text-2xl text-navy">Member &amp; Leadership Portal</h1>
             <p class="text-sm text-slate-blue/75 mt-1">Sign in to access {{ $siteSettings['ministry_name'] }}</p>
         </div>

@@ -6,7 +6,7 @@
 <div class="max-w-md mx-auto px-4 py-16">
     <div class="bg-white rounded-2xl border border-navy/10 shadow-xl p-8">
         <div class="text-center mb-6">
-            <img src="{{ asset('storage/site-branding/livingword-logo-stacked.png') }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-20 w-auto mx-auto mb-3 object-contain">
+            <img src="{{ asset('images/livingword-logo-stacked.png') }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-20 w-auto mx-auto mb-3 object-contain">
             <div class="text-xs font-bold uppercase tracking-widest text-gold mb-1">Invitation Activation</div>
             <h1 class="font-display font-extrabold text-2xl text-navy">Welcome, {{ $invitation->member->full_name }}</h1>
             <p class="text-sm text-slate-blue/75 mt-1">Member ID: <strong>{{ $invitation->member->member_number }}</strong></p>

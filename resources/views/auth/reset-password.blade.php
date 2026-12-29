@@ -4,7 +4,7 @@
 <div class="max-w-md mx-auto px-4 py-16">
     <div class="bg-white rounded-2xl border border-navy/10 shadow-xl p-8">
         <div class="text-center mb-6">
-            <img src="{{ asset('storage/site-branding/livingword-logo-stacked.png') }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-24 w-auto mx-auto mb-3 object-contain">
+            <img src="{{ asset('images/livingword-logo-stacked.png') }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-24 w-auto mx-auto mb-3 object-contain">
             <h1 class="font-display font-extrabold text-2xl text-navy">Set New Password</h1>
         </div>
         @if($errors->any())

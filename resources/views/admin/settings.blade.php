@@ -39,7 +39,7 @@
                 <input type="file" name="logo_file" accept="image/*" class="text-xs border border-navy/20 rounded-lg p-1.5 w-full">
                 @if($current['logo_path'])
                     <div class="mt-2 flex items-center gap-3">
-                        <img src="{{ asset('storage/' . $current['logo_path']) }}" alt="Logo" class="h-10 rounded border">
+                        <img src="{{ str_starts_with($current['logo_path'], 'images/') ? asset($current['logo_path']) : asset('storage/' . $current['logo_path']) }}" alt="Logo" class="h-10 rounded border">
                         <label class="text-xs text-red-700 inline-flex items-center gap-1">
                             <input type="checkbox" name="remove_logo" value="1"> Remove logo
                         </label>

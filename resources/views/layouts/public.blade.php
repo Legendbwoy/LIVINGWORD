@@ -33,7 +33,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-22 sm:h-24 flex items-center justify-between gap-4">
             <a href="{{ route('home') }}" class="flex items-center gap-3 shrink-0 py-1">
                 @if(!empty($siteSettings['logo_path']))
-                    <img src="{{ asset('storage/' . $siteSettings['logo_path']) }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-16 sm:h-20 w-auto object-contain">
+                    <img src="{{ str_starts_with($siteSettings['logo_path'], 'images/') ? asset($siteSettings['logo_path']) : asset('storage/' . $siteSettings['logo_path']) }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-16 sm:h-20 w-auto object-contain">
                 @else
                     <div class="w-10 h-10 rounded-lg bg-navy flex items-center justify-center border border-gold/50 shadow-sm">
                         <span class="text-gold font-display font-extrabold text-lg tracking-tight">LW</span>
@@ -91,7 +91,7 @@
         <div id="mobile-drawer" class="hidden lg:hidden fixed inset-0 z-50 bg-[#0B1220] text-white flex flex-col justify-between p-6 overflow-y-auto">
             <div>
                 <div class="flex items-center justify-between pb-6 border-b border-white/10">
-                    <img src="{{ asset('storage/site-branding/livingword-logo-stacked.png') }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-10 w-auto bg-white rounded-lg p-1">
+                    <img src="{{ asset('images/livingword-logo-stacked.png') }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-10 w-auto bg-white rounded-lg p-1">
                     <button type="button" onclick="document.getElementById('mobile-drawer').classList.add('hidden')" class="p-2 text-white/70 hover:text-white text-2xl leading-none" aria-label="Close menu">&times;</button>
                 </div>
                 <nav class="mt-6 space-y-1 text-base font-medium">
@@ -136,7 +136,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
             <div class="sm:col-span-2">
                 <div class="flex items-center gap-3.5 mb-4">
-                    <img src="{{ asset('storage/site-branding/livingword-logo-stacked.png') }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-12 w-auto rounded-xl bg-white p-1.5 shadow-sm">
+                    <img src="{{ asset('images/livingword-logo-stacked.png') }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-12 w-auto rounded-xl bg-white p-1.5 shadow-sm">
                     <div>
                         <div class="font-display font-bold text-white tracking-wide">{{ $siteSettings['ministry_name'] }}</div>
                         <div class="text-xs text-gold tracking-widest uppercase">{{ $siteSettings['ministry_slogan'] }}</div>

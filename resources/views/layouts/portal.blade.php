@@ -21,7 +21,7 @@
         <div class="p-4 border-b border-white/10">
             <a href="{{ route('home') }}" class="flex items-center justify-center bg-white rounded-xl px-3 py-2.5 shadow-sm">
                 @if(!empty($siteSettings['logo_path']))
-                    <img src="{{ asset('storage/' . $siteSettings['logo_path']) }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-14 w-auto object-contain">
+                    <img src="{{ str_starts_with($siteSettings['logo_path'], 'images/') ? asset($siteSettings['logo_path']) : asset('storage/' . $siteSettings['logo_path']) }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-14 w-auto object-contain">
                 @else
                     <div class="w-9 h-9 rounded-lg bg-navy flex items-center justify-center text-gold font-display font-extrabold">LW</div>
                     <div>
@@ -53,7 +53,7 @@
             <div class="p-4 border-b border-white/10 flex items-center justify-between gap-2">
                 <a href="{{ route('home') }}" class="flex items-center gap-2 bg-white rounded-lg px-3 py-1.5">
                     @if(!empty($siteSettings['logo_path']))
-                        <img src="{{ asset('storage/' . $siteSettings['logo_path']) }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-11 w-auto object-contain">
+                        <img src="{{ str_starts_with($siteSettings['logo_path'], 'images/') ? asset($siteSettings['logo_path']) : asset('storage/' . $siteSettings['logo_path']) }}" alt="{{ $siteSettings['ministry_name'] }}" class="h-11 w-auto object-contain">
                     @else
                         <span class="font-display font-bold text-xs text-navy">{{ $siteSettings['ministry_short_name'] }}</span>
                     @endif

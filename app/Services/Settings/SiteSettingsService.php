@@ -15,7 +15,7 @@ class SiteSettingsService
             'ministry_name' => 'LIVINGWORD MINISTRY',
             'ministry_short_name' => 'LIVINGWORD',
             'ministry_slogan' => 'Until Men Become!',
-            'logo_path' => 'site-branding/livingword-logo-horizontal.png',
+            'logo_path' => 'images/livingword-logo-horizontal.png',
             'primary_color' => '#111D30',
             'accent_color' => '#C88A2B',
 
