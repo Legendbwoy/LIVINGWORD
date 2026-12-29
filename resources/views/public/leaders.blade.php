@@ -14,9 +14,13 @@
         @forelse($leaders as $leader)
             <div class="bg-white rounded-2xl border border-navy/10 border-t-[3px] border-t-gold p-7 shadow-sm hover:shadow-md transition">
                 <div class="flex items-center gap-4 mb-4">
-                    <div class="w-16 h-16 rounded-full bg-navy text-gold font-display font-extrabold text-xl flex items-center justify-center border-2 border-gold/40 shrink-0">
-                        {{ strtoupper(substr($leader->member->first_name, 0, 1) . substr($leader->member->last_name, 0, 1)) }}
-                    </div>
+                    @if($leader->member->profile_photo)
+                        <img src="{{ asset('storage/' . $leader->member->profile_photo) }}" alt="{{ $leader->member->full_name }}" class="w-16 h-16 rounded-full object-cover border-2 border-gold/40 shrink-0">
+                    @else
+                        <div class="w-16 h-16 rounded-full bg-navy text-gold font-display font-extrabold text-xl flex items-center justify-center border-2 border-gold/40 shrink-0">
+                            {{ strtoupper(substr($leader->member->first_name, 0, 1) . substr($leader->member->last_name, 0, 1)) }}
+                        </div>
+                    @endif
                     <div>
                         <h2 class="font-display font-bold text-xl text-navy">{{ $leader->member->full_name }}</h2>
                         <div class="text-xs font-semibold text-gold-dark uppercase tracking-wider">{{ $leader->title }}</div>

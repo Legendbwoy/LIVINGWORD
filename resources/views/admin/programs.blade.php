@@ -51,12 +51,6 @@
                     <div class="text-xs text-slate-blue/70">{{ $p->registrations_count }} registered • {{ $p->media_count }} gallery photos • Status: <strong>{{ $p->status }}</strong></div>
                 </div>
                 <div class="flex flex-wrap items-center gap-3">
-                    <form method="POST" action="{{ route('admin.programs.media', $p) }}" enctype="multipart/form-data" class="flex items-center gap-2">
-                        @csrf
-                        <input type="file" name="photo" accept="image/*" required class="text-xs border border-navy/20 rounded p-1">
-                        <input type="text" name="caption" placeholder="Caption" class="text-xs border border-navy/20 rounded px-2 py-1.5 w-32">
-                        <button type="submit" class="bg-gold text-white text-xs font-semibold px-3 py-1.5 rounded">Upload Photo</button>
-                    </form>
                     <form method="POST" action="{{ route('admin.programs.destroy', $p) }}" onsubmit="return confirm('Delete this program?')">
                         @csrf
                         @method('DELETE')
@@ -64,6 +58,36 @@
                     </form>
                 </div>
             </div>
+
+            <!-- Multi-Photo Drag & Drop Gallery Upload -->
+            <form method="POST" action="{{ route('admin.programs.media', $p) }}" enctype="multipart/form-data"
+                  class="mt-4 p-4 rounded-xl border-2 border-dashed border-navy/20 bg-offwhite/70 hover:border-gold transition dropzone-form">
+                @csrf
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <label class="flex-1 cursor-pointer text-xs text-slate-blue">
+                        <span class="font-bold text-navy">Drag &amp; drop multiple photos here</span> or <span class="text-gold-dark font-semibold underline">browse files</span>
+                        <span class="block text-[11px] text-slate-blue/70 mt-0.5 dropzone-status">Supports multiple JPG, PNG, WebP images</span>
+                        <input type="file" name="photos[]" accept="image/*" multiple class="hidden dropzone-input">
+                    </label>
+                    <input type="text" name="caption" placeholder="Shared caption (optional)" class="text-xs border border-navy/20 rounded-lg px-2.5 py-1.5 bg-white w-44">
+                    <button type="submit" class="bg-gold hover:bg-gold-dark text-white text-xs font-semibold px-4 py-2 rounded-lg">Upload Photos</button>
+                </div>
+            </form>
+
+            @if($p->media->isNotEmpty())
+                <div class="mt-3 flex flex-wrap gap-2">
+                    @foreach($p->media as $m)
+                        <div class="relative group w-20 h-14 rounded-lg overflow-hidden border border-navy/15">
+                            <img src="{{ str_starts_with($m->file_path, 'http') ? $m->file_path : asset('storage/' . $m->file_path) }}" alt="{{ $m->caption }}" class="w-full h-full object-cover">
+                            <form method="POST" action="{{ route('admin.programs.media.destroy', $m) }}" class="absolute top-0.5 right-0.5">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="w-5 h-5 rounded-full bg-red-600 text-white text-xs leading-none flex items-center justify-center opacity-85 hover:opacity-100" title="Remove photo">&times;</button>
+                            </form>
+                        </div>
+                    @endforeach
+                </div>
+            @endif
             <details class="mt-3 pt-3 border-t border-navy/10">
                 <summary class="text-xs font-semibold text-navy cursor-pointer">Edit Program</summary>
                 <form method="POST" action="{{ route('admin.programs.update', $p) }}" class="grid sm:grid-cols-3 gap-3 mt-3">
@@ -89,4 +113,23 @@
         </div>
     @endforeach
 </div>
+<script>
+document.querySelectorAll('.dropzone-form').forEach(form => {
+    const input = form.querySelector('.dropzone-input');
+    const status = form.querySelector('.dropzone-status');
+    input.addEventListener('change', () => {
+        status.textContent = input.files.length ? `${input.files.length} file(s) selected for upload` : 'Supports multiple JPG, PNG, WebP images';
+    });
+    form.addEventListener('dragover', e => { e.preventDefault(); form.classList.add('border-gold', 'bg-gold/5'); });
+    form.addEventListener('dragleave', () => form.classList.remove('border-gold', 'bg-gold/5'));
+    form.addEventListener('drop', e => {
+        e.preventDefault();
+        form.classList.remove('border-gold', 'bg-gold/5');
+        if (e.dataTransfer.files.length) {
+            input.files = e.dataTransfer.files;
+            status.textContent = `${input.files.length} file(s) ready to upload`;
+        }
+    });
+});
+</script>
 @endsection

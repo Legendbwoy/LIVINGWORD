@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'My Profile — LIVINGWORD MINISTRY')
+@section('title', 'My Profile — ' . $siteSettings['ministry_name'])
 @section('header', 'My Member Profile')
 @section('sidebar')
     @include('member._sidebar')
@@ -7,8 +7,15 @@
 
 @section('content')
 @if($member)
-<div class="bg-white rounded-2xl border border-navy/10 p-8 max-w-2xl shadow-sm">
-    <div class="flex items-center justify-between pb-6 mb-6 border-b border-navy/10">
+<div class="bg-white rounded-2xl border border-navy/10 p-6 sm:p-8 max-w-2xl shadow-sm">
+    <div class="flex flex-wrap items-center gap-5 pb-6 mb-6 border-b border-navy/10">
+        @if($member->profile_photo)
+            <img src="{{ asset('storage/' . $member->profile_photo) }}" alt="{{ $member->full_name }}" class="w-20 h-20 rounded-full object-cover border-2 border-gold/50 shadow-sm">
+        @else
+            <div class="w-20 h-20 rounded-full bg-navy text-gold font-display font-extrabold text-2xl flex items-center justify-center border-2 border-gold/50">
+                {{ strtoupper(substr($member->first_name, 0, 1) . substr($member->last_name, 0, 1)) }}
+            </div>
+        @endif
         <div>
             <div class="text-xs font-bold uppercase text-gold-dark">Member ID: {{ $member->member_number }}</div>
             <h2 class="font-display font-extrabold text-2xl text-navy">{{ $member->full_name }}</h2>
@@ -16,9 +23,13 @@
         </div>
     </div>
 
-    <form method="POST" action="{{ route('member.profile.update') }}" class="space-y-4">
+    <form method="POST" action="{{ route('member.profile.update') }}" enctype="multipart/form-data" class="space-y-4">
         @csrf
         @method('PUT')
+        <div>
+            <label class="block text-sm font-semibold text-navy mb-1">Profile Photo</label>
+            <input type="file" name="profile_photo" accept="image/*" class="text-xs border border-navy/20 rounded-lg p-2 w-full bg-offwhite">
+        </div>
         <div>
             <label class="block text-sm font-semibold text-navy mb-1">Phone Number</label>
             <input type="text" name="phone" value="{{ old('phone', $member->phone) }}" required class="w-full rounded-lg border border-navy/20 px-3.5 py-2 text-sm">

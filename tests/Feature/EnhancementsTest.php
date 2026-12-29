@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\AttendanceSession;
 use App\Models\Conversation;
+use App\Models\Program;
 use App\Models\Receipt;
 use App\Models\User;
 use Database\Seeders\MinistrySeeder;
@@ -116,5 +117,34 @@ class EnhancementsTest extends TestCase
                 ->assertStatus(200)
                 ->assertSee('Sign Out');
         }
+    }
+
+    public function test_member_can_upload_profile_photo_and_admin_can_upload_multiple_program_photos(): void
+    {
+        Storage::fake('public');
+        $memberUser = User::where('email', 'grace.owusu@livingword.org')->firstOrFail();
+        $admin = User::where('email', 'admin@livingword.org')->firstOrFail();
+
+        $this->actingAs($memberUser)->put('/profile', [
+            'phone' => '+233240000002',
+            'profile_photo' => UploadedFile::fake()->image('grace.jpg', 300, 300),
+        ])->assertSessionHas('success');
+
+        $memberUser->member->refresh();
+        $this->assertNotNull($memberUser->member->profile_photo);
+
+        $program = Program::firstOrFail();
+        $this->actingAs($admin)->post("/admin/programs/{$program->id}/media", [
+            'photos' => [
+                UploadedFile::fake()->image('shot1.jpg', 800, 600),
+                UploadedFile::fake()->image('shot2.jpg', 800, 600),
+            ],
+            'caption' => 'Worship Highlights',
+        ])->assertSessionHas('success');
+
+        $this->assertDatabaseHas('program_media', [
+            'program_id' => $program->id,
+            'caption' => 'Worship Highlights',
+        ]);
     }
 }

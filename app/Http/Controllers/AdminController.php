@@ -81,7 +81,12 @@ class AdminController extends Controller
             'date_of_birth' => ['nullable', 'date'],
             'address' => ['nullable', 'string'],
             'department_id' => ['nullable', 'exists:departments,id'],
+            'profile_photo' => ['nullable', 'image', 'max:2048'],
         ]);
+
+        $photoPath = $request->hasFile('profile_photo')
+            ? $request->file('profile_photo')->store('profile-photos', 'public')
+            : null;
 
         $member = Member::create([
             'member_number' => $importService->generateMemberNumber(),
@@ -92,6 +97,7 @@ class AdminController extends Controller
             'gender' => $data['gender'] ?? null,
             'date_of_birth' => $data['date_of_birth'] ?? null,
             'address' => $data['address'] ?? null,
+            'profile_photo' => $photoPath,
             'date_joined' => now('Africa/Accra')->toDateString(),
             'status' => 'active',
         ]);
@@ -119,7 +125,14 @@ class AdminController extends Controller
             'gender' => ['nullable', 'string', 'max:30'],
             'status' => ['required', 'in:active,inactive,transferred,deceased'],
             'address' => ['nullable', 'string'],
+            'profile_photo' => ['nullable', 'image', 'max:2048'],
         ]);
+
+        if ($request->hasFile('profile_photo')) {
+            $data['profile_photo'] = $request->file('profile_photo')->store('profile-photos', 'public');
+        } else {
+            unset($data['profile_photo']);
+        }
 
         $member->update($data);
         AuditLog::record('member.updated', $member);
@@ -434,7 +447,7 @@ class AdminController extends Controller
     // --- PROGRAMS, GALLERY & ATTENDANCE ---
     public function programs()
     {
-        $programs = Program::withCount(['registrations', 'media'])->orderByDesc('starts_at')->get();
+        $programs = Program::with('media')->withCount(['registrations', 'media'])->orderByDesc('starts_at')->get();
         $departments = Department::orderBy('name')->get();
 
         return view('admin.programs', compact('programs', 'departments'));
@@ -502,22 +515,38 @@ class AdminController extends Controller
 
     public function storeProgramMedia(Request $request, Program $program)
     {
-        $data = $request->validate([
-            'photo' => ['required', 'image', 'max:4096'],
+        $request->validate([
+            'photo' => ['nullable', 'image', 'max:4096'],
+            'photos' => ['nullable', 'array'],
+            'photos.*' => ['image', 'max:4096'],
             'caption' => ['nullable', 'string', 'max:255'],
         ]);
 
-        $path = $request->file('photo')->store('program-gallery', 'public');
+        $files = [];
+        if ($request->hasFile('photos')) {
+            $files = $request->file('photos');
+        } elseif ($request->hasFile('photo')) {
+            $files = [$request->file('photo')];
+        }
 
-        ProgramMedia::create([
-            'program_id' => $program->id,
-            'file_path' => $path,
-            'media_type' => 'image',
-            'caption' => $data['caption'] ?? $program->title,
-            'visibility' => 'public',
-        ]);
+        if (empty($files)) {
+            return back()->withErrors(['photos' => 'Please select or drop at least one image.']);
+        }
 
-        return back()->with('success', 'Gallery photograph uploaded.');
+        $caption = $request->input('caption') ?: $program->title;
+        foreach ($files as $file) {
+            $path = $file->store('program-gallery', 'public');
+            ProgramMedia::create([
+                'program_id' => $program->id,
+                'file_path' => $path,
+                'media_type' => 'image',
+                'caption' => $caption,
+                'visibility' => 'public',
+            ]);
+        }
+
+        $count = count($files);
+        return back()->with('success', "{$count} gallery photograph(s) uploaded.");
     }
 
     public function destroyProgramMedia(ProgramMedia $media)
@@ -622,9 +651,14 @@ class AdminController extends Controller
             'scripture' => ['nullable', 'string', 'max:180'],
             'category_id' => ['nullable', 'exists:sermon_categories,id'],
             'video_url' => ['nullable', 'url'],
+            'audio_file' => ['nullable', 'file', 'mimes:mp3,wav,m4a,ogg', 'max:20480'],
             'duration' => ['nullable', 'string', 'max:30'],
             'description' => ['nullable', 'string'],
         ]);
+
+        $audioPath = $request->hasFile('audio_file')
+            ? $request->file('audio_file')->store('sermon-audio', 'public')
+            : null;
 
         Sermon::create([
             'title' => $data['title'],
@@ -633,6 +667,7 @@ class AdminController extends Controller
             'sermon_date' => $data['sermon_date'],
             'scripture' => $data['scripture'] ?? null,
             'category_id' => $data['category_id'] ?? null,
+            'audio_path' => $audioPath,
             'video_url' => $data['video_url'] ?? null,
             'duration' => $data['duration'] ?? null,
             'description' => $data['description'] ?? null,

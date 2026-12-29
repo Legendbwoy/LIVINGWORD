@@ -63,9 +63,13 @@
         <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             @foreach($leaders as $leader)
                 <div class="bg-offwhite rounded-2xl border border-navy/10 p-6">
-                    <div class="w-16 h-16 rounded-full bg-navy text-gold font-display font-extrabold text-xl flex items-center justify-center mb-4 border-2 border-gold/40">
-                        {{ strtoupper(substr($leader->member->first_name, 0, 1) . substr($leader->member->last_name, 0, 1)) }}
-                    </div>
+                    @if($leader->member->profile_photo)
+                        <img src="{{ asset('storage/' . $leader->member->profile_photo) }}" alt="{{ $leader->member->full_name }}" class="w-16 h-16 rounded-full object-cover mb-4 border-2 border-gold/40">
+                    @else
+                        <div class="w-16 h-16 rounded-full bg-navy text-gold font-display font-extrabold text-xl flex items-center justify-center mb-4 border-2 border-gold/40">
+                            {{ strtoupper(substr($leader->member->first_name, 0, 1) . substr($leader->member->last_name, 0, 1)) }}
+                        </div>
+                    @endif
                     <h3 class="font-display font-bold text-lg text-navy">{{ $leader->member->full_name }}</h3>
                     <div class="text-xs font-semibold text-gold-dark uppercase tracking-wider mt-0.5">{{ $leader->title }}</div>
                     <p class="text-xs text-slate-blue/80 mt-3 line-clamp-3 leading-relaxed">{{ $leader->biography }}</p>

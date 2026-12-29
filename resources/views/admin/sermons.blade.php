@@ -8,7 +8,7 @@
 @section('content')
 <div class="bg-white rounded-2xl border border-navy/10 p-6 shadow-sm mb-6">
     <h2 class="font-display font-bold text-lg text-navy mb-4">Publish Sermon</h2>
-    <form method="POST" action="{{ route('admin.sermons.store') }}" class="grid sm:grid-cols-3 gap-4">
+    <form method="POST" action="{{ route('admin.sermons.store') }}" enctype="multipart/form-data" class="grid sm:grid-cols-3 gap-4">
         @csrf
         <input type="text" name="title" required placeholder="Sermon Title" class="sm:col-span-2 rounded-lg border border-navy/20 px-3 py-2 text-sm">
         <input type="text" name="speaker" required placeholder="Speaker" class="rounded-lg border border-navy/20 px-3 py-2 text-sm">
@@ -21,6 +21,10 @@
         </select>
         <input type="url" name="video_url" placeholder="Video URL (optional)" class="sm:col-span-2 rounded-lg border border-navy/20 px-3 py-2 text-sm">
         <input type="text" name="duration" placeholder="Duration (e.g. 45:00)" class="rounded-lg border border-navy/20 px-3 py-2 text-sm">
+        <div class="sm:col-span-3">
+            <label class="block text-xs font-semibold text-navy mb-1">Audio File (MP3/WAV/M4A, Optional)</label>
+            <input type="file" name="audio_file" accept="audio/*" class="text-xs border border-navy/20 rounded-lg p-1.5 w-full bg-offwhite">
+        </div>
         <textarea name="description" rows="2" placeholder="Summary" class="sm:col-span-3 rounded-lg border border-navy/20 px-3 py-2 text-sm"></textarea>
         <button type="submit" class="bg-navy text-white text-sm font-semibold px-5 py-2.5 rounded-lg">Publish Sermon</button>
     </form>

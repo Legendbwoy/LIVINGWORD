@@ -21,7 +21,7 @@
 <!-- Add Member Form -->
 <details class="bg-white rounded-2xl border border-navy/10 p-5 mb-6 shadow-sm">
     <summary class="font-display font-bold text-navy cursor-pointer">+ Register Individual Member</summary>
-    <form method="POST" action="{{ route('admin.members.store') }}" class="grid sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-navy/10">
+    <form method="POST" action="{{ route('admin.members.store') }}" enctype="multipart/form-data" class="grid sm:grid-cols-3 gap-4 mt-4 pt-4 border-t border-navy/10">
         @csrf
         <input type="text" name="first_name" required placeholder="First Name *" class="rounded-lg border border-navy/20 px-3 py-2 text-sm">
         <input type="text" name="last_name" required placeholder="Last Name *" class="rounded-lg border border-navy/20 px-3 py-2 text-sm">
@@ -38,6 +38,10 @@
                 <option value="{{ $dept->id }}">{{ $dept->name }}</option>
             @endforeach
         </select>
+        <div class="sm:col-span-3">
+            <label class="block text-xs font-semibold text-navy mb-1">Profile Photo (Optional)</label>
+            <input type="file" name="profile_photo" accept="image/*" class="text-xs border border-navy/20 rounded-lg p-1.5 w-full bg-offwhite">
+        </div>
         <button type="submit" class="sm:col-span-3 bg-navy text-white font-semibold py-2.5 rounded-lg text-sm">Save Member Record</button>
     </form>
 </details>
@@ -57,7 +61,18 @@
             @foreach($members as $m)
                 <tr>
                     <td class="px-4 py-3 font-mono text-xs">{{ $m->member_number }}</td>
-                    <td class="px-4 py-3 font-semibold text-navy">{{ $m->full_name }}</td>
+                    <td class="px-4 py-3 font-semibold text-navy">
+                        <div class="flex items-center gap-2.5">
+                            @if($m->profile_photo)
+                                <img src="{{ asset('storage/' . $m->profile_photo) }}" alt="{{ $m->full_name }}" class="w-8 h-8 rounded-full object-cover border border-gold/40 shrink-0">
+                            @else
+                                <div class="w-8 h-8 rounded-full bg-navy/10 text-navy font-bold text-xs flex items-center justify-center shrink-0">
+                                    {{ strtoupper(substr($m->first_name, 0, 1) . substr($m->last_name, 0, 1)) }}
+                                </div>
+                            @endif
+                            <span>{{ $m->full_name }}</span>
+                        </div>
+                    </td>
                     <td class="px-4 py-3 text-xs">{{ $m->phone }}<br><span class="text-slate-blue/70">{{ $m->email }}</span></td>
                     <td class="px-4 py-3">
                         @if($m->user_id)
@@ -84,7 +99,7 @@
                         </form>
                         <details class="inline-block text-left">
                             <summary class="text-xs font-semibold text-navy cursor-pointer hover:underline px-2 py-1">Edit</summary>
-                            <form method="POST" action="{{ route('admin.members.update', $m) }}" class="mt-2 p-3 bg-offwhite rounded-lg border border-navy/10 grid grid-cols-2 gap-2 w-72">
+                            <form method="POST" action="{{ route('admin.members.update', $m) }}" enctype="multipart/form-data" class="mt-2 p-3 bg-offwhite rounded-lg border border-navy/10 grid grid-cols-2 gap-2 w-72">
                                 @csrf
                                 @method('PUT')
                                 <input type="text" name="first_name" value="{{ $m->first_name }}" required class="rounded border border-navy/20 px-2 py-1 text-xs">
@@ -96,6 +111,7 @@
                                         <option value="{{ $st }}" @selected($m->status === $st)>{{ ucfirst($st) }}</option>
                                     @endforeach
                                 </select>
+                                <input type="file" name="profile_photo" accept="image/*" class="col-span-2 text-[11px] border border-navy/20 rounded p-1 bg-white">
                                 <button type="submit" class="col-span-2 bg-navy text-white text-xs font-semibold py-1.5 rounded">Update Member</button>
                             </form>
                         </details>

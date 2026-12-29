@@ -66,7 +66,14 @@ class MemberPortalController extends Controller
             'emergency_contact_name' => ['nullable', 'string', 'max:150'],
             'emergency_contact_phone' => ['nullable', 'string', 'max:30'],
             'emergency_contact_relationship' => ['nullable', 'string', 'max:80'],
+            'profile_photo' => ['nullable', 'image', 'max:2048'],
         ]);
+
+        if ($request->hasFile('profile_photo')) {
+            $data['profile_photo'] = $request->file('profile_photo')->store('profile-photos', 'public');
+        } else {
+            unset($data['profile_photo']);
+        }
 
         $member->update($data);
 
