@@ -54,8 +54,9 @@
                 <input type="text" name="emergency_contact_relationship" value="{{ old('emergency_contact_relationship', $member->emergency_contact_relationship) }}" class="w-full rounded-lg border border-navy/20 px-3 py-2 text-sm">
             </div>
         </div>
-        <button type="submit" class="bg-navy hover:bg-slate-blue text-white font-semibold px-6 py-2.5 rounded-lg text-sm transition">
-            Save Changes
+        <button type="submit" class="inline-flex items-center gap-2 bg-navy hover:bg-slate-blue text-white font-semibold px-6 py-2.5 rounded-lg text-sm transition">
+            <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span>Save Changes</span>
         </button>
     </form>
 </div>

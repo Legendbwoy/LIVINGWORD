@@ -24,22 +24,15 @@
 
         <form method="POST" action="{{ route('activate.post', $token) }}" class="space-y-5">
             @csrf
-            <div>
-                <label class="block text-sm font-semibold text-navy mb-1">Set Password (min. 8 characters)</label>
-                <input type="password" name="password" required minlength="8"
-                       class="w-full rounded-lg border border-navy/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
-            </div>
-            <div>
-                <label class="block text-sm font-semibold text-navy mb-1">Confirm Password</label>
-                <input type="password" name="password_confirmation" required minlength="8"
-                       class="w-full rounded-lg border border-navy/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
-            </div>
+            <x-password-input name="password" label="Set Password (min. 8 characters)" :required="true" minlength="8" />
+            <x-password-input name="password_confirmation" label="Confirm Password" :required="true" minlength="8" />
             <label class="flex items-start gap-2.5 text-xs text-slate-blue leading-relaxed">
                 <input type="checkbox" name="accept_privacy" value="1" required class="mt-0.5 rounded border-navy/30 text-gold">
                 <span>I confirm my membership details and consent to LIVINGWORD CHRISTIAN FELLOWSHIP processing my member profile in accordance with applicable privacy standards.</span>
             </label>
-            <button type="submit" class="w-full bg-gold hover:bg-gold-dark text-white font-semibold py-3 rounded-lg transition shadow-sm">
-                Activate My Member Account
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-gradient-to-r from-gold to-gold-dark hover:brightness-110 text-white font-semibold py-3 rounded-lg transition shadow-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Activate My Member Account</span>
             </button>
         </form>
     </div>

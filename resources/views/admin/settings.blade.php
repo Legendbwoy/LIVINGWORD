@@ -247,10 +247,11 @@
                     <label class="block text-xs font-semibold text-navy mb-1.5">SMTP Username</label>
                     <input type="text" name="mail_username" value="{{ old('mail_username', $current['mail_username']) }}" class="w-full px-3.5 py-2.5 text-sm">
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-navy mb-1.5">SMTP Password</label>
-                    <input type="password" name="mail_password" placeholder="{{ !empty($current['mail_password']) ? '•••••••• (Saved — leave blank to keep)' : 'Enter password' }}" class="w-full px-3.5 py-2.5 text-sm">
-                </div>
+                <x-password-input
+                    name="mail_password"
+                    label="SMTP Password"
+                    :placeholder="!empty($current['mail_password']) ? '•••••••• (Saved — leave blank to keep)' : 'Enter password'"
+                />
                 <div>
                     <label class="block text-xs font-semibold text-navy mb-1.5">From Email</label>
                     <input type="email" name="mail_from_address" value="{{ old('mail_from_address', $current['mail_from_address']) }}" class="w-full px-3.5 py-2.5 text-sm">
@@ -286,14 +287,16 @@
                     <label class="block text-xs font-semibold text-navy mb-1.5">Custom Endpoint URL (Optional)</label>
                     <input type="url" name="sms_endpoint_url" value="{{ old('sms_endpoint_url', $current['sms_endpoint_url']) }}" placeholder="Override default API URL" class="w-full px-3.5 py-2.5 text-sm">
                 </div>
-                <div>
-                    <label class="block text-xs font-semibold text-navy mb-1.5">API Key / Client ID</label>
-                    <input type="password" name="sms_api_key" placeholder="{{ !empty($current['sms_api_key']) ? '•••••••• (Saved — leave blank to keep)' : 'Enter API Key' }}" class="w-full px-3.5 py-2.5 text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-navy mb-1.5">API Secret / Auth Token (If required)</label>
-                    <input type="password" name="sms_api_secret" placeholder="{{ !empty($current['sms_api_secret']) ? '•••••••• (Saved — leave blank to keep)' : 'Enter Secret' }}" class="w-full px-3.5 py-2.5 text-sm">
-                </div>
+                <x-password-input
+                    name="sms_api_key"
+                    label="API Key / Client ID"
+                    :placeholder="!empty($current['sms_api_key']) ? '•••••••• (Saved — leave blank to keep)' : 'Enter API Key'"
+                />
+                <x-password-input
+                    name="sms_api_secret"
+                    label="API Secret / Auth Token (If required)"
+                    :placeholder="!empty($current['sms_api_secret']) ? '•••••••• (Saved — leave blank to keep)' : 'Enter Secret'"
+                />
             </div>
         </div>
     </section>
@@ -303,8 +306,9 @@
         <div class="text-xs text-white/80">
             Changes apply immediately across the public website and member portal.
         </div>
-        <button type="submit" class="bg-gradient-to-r from-gold to-gold-dark hover:brightness-110 text-white text-sm font-semibold px-7 py-2.5 rounded-xl shadow-md transition">
-            Save All System Settings
+        <button type="submit" class="inline-flex items-center gap-2 bg-gradient-to-r from-gold to-gold-dark hover:brightness-110 text-white text-sm font-semibold px-7 py-2.5 rounded-xl shadow-md transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span>Save All System Settings</span>
         </button>
     </div>
 </form>
@@ -317,7 +321,10 @@
             <label class="block text-xs font-bold uppercase text-navy mb-1.5">Test Email (SMTP)</label>
             <input type="email" name="test_email" required placeholder="recipient@example.com" class="w-full px-3.5 py-2.5 text-sm">
         </div>
-        <button type="submit" class="bg-navy hover:bg-slate-blue text-white text-xs font-semibold px-4 py-2.5 rounded-lg shrink-0">Send Test Email</button>
+        <button type="submit" class="inline-flex items-center gap-2 bg-navy hover:bg-slate-blue text-white text-xs font-semibold px-4 py-2.5 rounded-lg shrink-0">
+            <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span>Send Test Email</span>
+        </button>
     </form>
 
     <form method="POST" action="{{ route('admin.settings.test-sms') }}" class="bg-white rounded-2xl border border-navy/10 p-5 shadow-xs flex items-end gap-3">
@@ -326,7 +333,10 @@
             <label class="block text-xs font-bold uppercase text-navy mb-1.5">Test SMS API</label>
             <input type="text" name="test_phone" required placeholder="+233240000000" class="w-full px-3.5 py-2.5 text-sm">
         </div>
-        <button type="submit" class="bg-navy hover:bg-slate-blue text-white text-xs font-semibold px-4 py-2.5 rounded-lg shrink-0">Send Test SMS</button>
+        <button type="submit" class="inline-flex items-center gap-2 bg-navy hover:bg-slate-blue text-white text-xs font-semibold px-4 py-2.5 rounded-lg shrink-0">
+            <svg class="w-3.5 h-3.5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            <span>Send Test SMS</span>
+        </button>
     </form>
 </div>
 @endsection

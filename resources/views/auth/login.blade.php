@@ -24,11 +24,7 @@
                 <input id="email" type="email" name="email" value="{{ old('email') }}" required autofocus
                        class="w-full rounded-lg border border-navy/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
             </div>
-            <div>
-                <label for="password" class="block text-sm font-semibold text-navy mb-1.5">Password</label>
-                <input id="password" type="password" name="password" required
-                       class="w-full rounded-lg border border-navy/20 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-gold">
-            </div>
+            <x-password-input name="password" id="password" label="Password" :required="true" />
             <div class="flex items-center justify-between text-sm">
                 <label class="inline-flex items-center gap-2 text-slate-blue">
                     <input type="checkbox" name="remember" class="rounded border-navy/30 text-gold focus:ring-gold">
@@ -36,8 +32,9 @@
                 </label>
                 <a href="{{ route('password.request') }}" class="text-xs font-semibold text-gold-dark hover:underline">Forgot password?</a>
             </div>
-            <button type="submit" class="w-full bg-navy hover:bg-slate-blue text-white font-semibold py-3 rounded-lg transition shadow-sm">
-                Sign In to Portal
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-navy hover:bg-slate-blue text-white font-semibold py-3 rounded-lg transition shadow-sm">
+                <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+                <span>Sign In to Portal</span>
             </button>
         </form>
 
