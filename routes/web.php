@@ -161,6 +161,8 @@ Route::prefix('admin')
         Route::middleware('permission:settings.manage')->group(function () {
             Route::get('/settings', [AdminController::class, 'settings'])->name('settings');
             Route::put('/settings', [AdminController::class, 'updateSettings'])->name('settings.update');
+            Route::post('/settings/test-email', [AdminController::class, 'testEmail'])->name('settings.test-email');
+            Route::post('/settings/test-sms', [AdminController::class, 'testSms'])->name('settings.test-sms');
         });
     });
 

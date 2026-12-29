@@ -20,6 +20,7 @@ use App\Models\ProgramMedia;
 use App\Models\Sermon;
 use App\Models\SermonCategory;
 use App\Models\WeeklyHighlight;
+use App\Services\Comms\SmsProviderInterface;
 use App\Services\Finance\LedgerService;
 use App\Services\Meetings\MeetingProviderInterface;
 use App\Services\Membership\InvitationService;
@@ -908,14 +909,37 @@ class AdminController extends Controller
             'social_youtube' => ['nullable', 'string', 'max:255'],
             'social_instagram' => ['nullable', 'string', 'max:255'],
             'jitsi_domain' => ['required', 'url', 'max:255'],
+
+            'mail_mailer' => ['nullable', 'in:smtp,log,sendmail'],
+            'mail_host' => ['nullable', 'string', 'max:255'],
+            'mail_port' => ['nullable', 'integer', 'min:1', 'max:65535'],
+            'mail_encryption' => ['nullable', 'in:tls,ssl,none'],
+            'mail_username' => ['nullable', 'string', 'max:255'],
+            'mail_password' => ['nullable', 'string', 'max:255'],
+            'mail_from_address' => ['nullable', 'email', 'max:191'],
+            'mail_from_name' => ['nullable', 'string', 'max:150'],
+
+            'sms_provider' => ['nullable', 'in:log,hubtel,arkesel,mnotify,twilio,custom_webhook'],
+            'sms_sender_id' => ['nullable', 'string', 'max:30'],
+            'sms_api_key' => ['nullable', 'string', 'max:255'],
+            'sms_api_secret' => ['nullable', 'string', 'max:255'],
+            'sms_endpoint_url' => ['nullable', 'url', 'max:255'],
+
             'logo_file' => ['nullable', 'image', 'max:2048'],
             'hero_bg_file' => ['nullable', 'image', 'max:5120'],
             'hero_speaker_file' => ['nullable', 'image', 'max:5120'],
             'about_banner_file' => ['nullable', 'image', 'max:5120'],
         ]);
 
-        $payload = collect($data)->except(['logo_file', 'hero_bg_file', 'hero_speaker_file', 'about_banner_file'])->toArray();
+        $payload = collect($data)->except(['logo_file', 'hero_bg_file', 'hero_speaker_file', 'about_banner_file', 'mail_password', 'sms_api_key', 'sms_api_secret'])->toArray();
         $payload['announcement_enabled'] = $request->boolean('announcement_enabled') ? '1' : '0';
+        $payload['sms_enabled'] = $request->boolean('sms_enabled') ? '1' : '0';
+
+        foreach (['mail_password', 'sms_api_key', 'sms_api_secret'] as $secretKey) {
+            if (!empty($data[$secretKey])) {
+                $payload[$secretKey] = $data[$secretKey];
+            }
+        }
 
         $imageMap = [
             'logo_file' => ['key' => 'logo_path', 'remove' => 'remove_logo'],
@@ -936,5 +960,32 @@ class AdminController extends Controller
         AuditLog::record('settings.updated', null, ['keys' => array_keys($payload)]);
 
         return back()->with('success', 'System settings and branding updated.');
+    }
+
+    public function testEmail(Request $request)
+    {
+        $data = $request->validate(['test_email' => ['required', 'email']]);
+
+        \Illuminate\Support\Facades\Mail::raw(
+            'This is a test email from LIVINGWORD MINISTRY platform verifying your SMTP configuration.',
+            fn ($m) => $m->to($data['test_email'])->subject('LIVINGWORD MINISTRY — SMTP Test')
+        );
+
+        AuditLog::record('comms.test_email_sent', null, ['to' => $data['test_email']]);
+
+        return back()->with('success', "Test email dispatched to {$data['test_email']}.");
+    }
+
+    public function testSms(Request $request, SmsProviderInterface $sms)
+    {
+        $data = $request->validate(['test_phone' => ['required', 'string', 'max:30']]);
+
+        $result = $sms->send($data['test_phone'], 'LIVINGWORD MINISTRY: Your SMS API configuration is working!');
+
+        if (!$result['ok']) {
+            return back()->withErrors(['sms' => 'SMS test failed: ' . ($result['detail'] ?? 'Unknown error')]);
+        }
+
+        return back()->with('success', "Test SMS processed via {$result['provider']}: {$result['detail']}");
     }
 }

@@ -45,6 +45,22 @@ class SiteSettingsService
             'social_instagram' => '',
 
             'jitsi_domain' => 'https://meet.jit.si',
+
+            'mail_mailer' => env('MAIL_MAILER', 'log'),
+            'mail_host' => env('MAIL_HOST', '127.0.0.1'),
+            'mail_port' => env('MAIL_PORT', '587'),
+            'mail_encryption' => 'tls',
+            'mail_username' => '',
+            'mail_password' => '',
+            'mail_from_address' => env('MAIL_FROM_ADDRESS', 'ministry@livingword.org'),
+            'mail_from_name' => env('MAIL_FROM_NAME', 'LIVINGWORD MINISTRY'),
+
+            'sms_enabled' => '0',
+            'sms_provider' => 'log',
+            'sms_sender_id' => 'LIVINGWORD',
+            'sms_api_key' => '',
+            'sms_api_secret' => '',
+            'sms_endpoint_url' => '',
         ];
     }
 
