@@ -1,59 +1,99 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# LIVINGWORD MINISTRY — Digital Ministry Platform
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+> **Until Men Become!**  
+> A unified Laravel digital ministry platform combining a public-facing ministry website, invitation-only member portal, spiritual content management, Jitsi online meetings, community chat, attendance tracking, prayer requests, and double-entry giving/finance.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Core Modules
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+1. **Public Ministry Website (`/`, `/about`, `/programs`, `/themes`, `/highlights`, `/leaders`, `/sermons`, `/gallery`, `/contact`)**
+   - Configurable branding (logo, primary/accent colors, announcement bar, hero header, background & speaker cutout images, contact & service times) via **Admin → System Settings**.
+   - Active Monthly Theme spotlight & archive, Weekly Spiritual Highlights, Upcoming Programs with registration, Public Leadership Directory, Sermon Library with inline audio playback, and Past Programs Photo Gallery with lightbox.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+2. **Invitation-Only Authentication & Member Portal (`/dashboard`, `/portal/*`)**
+   - Cryptographically random, hashed, 72-hour one-time activation links (`/activate/{token}`) plus self-service password reset (`/forgot-password`).
+   - Member dashboard, profile photo & emergency contact management, in-portal Highlights, Programs registration, Sermon Library, Jitsi Online Meetings, Community Chat (general, department, and direct messages with live polling), Confidential Prayer Requests, QR Attendance Check-In, and Printable Official Giving Receipts.
 
-## Learning Laravel
+3. **Administration & Leadership Console (`/admin/*`)**
+   - **Members**: Directory search, CRUD, profile photo upload, CSV export, **Bulk CSV Import** with validation preview & duplicate detection, and one-click member invitations.
+   - **Departments & Leadership**: Department CRUD, leader assignments, ordering, and public visibility toggles.
+   - **Monthly Themes & Weekly Highlights**: Theme scheduling with automatic monthly activation (`php artisan themes:activate` scheduled daily at `00:05` `Africa/Accra`) and query-level fallback.
+   - **Programs & Gallery**: Program CRUD, registration capacity enforcement, and **multiple/drag-and-drop photo uploads** (`photos[]`).
+   - **Attendance**: Session management, manual check-in, and event-specific **QR code check-in**.
+   - **Sermon Library**: CRUD with audio file upload (`mp3/wav/m4a/ogg`) and video URL support.
+   - **Online Meetings**: Jitsi Meet integration (`MeetingProviderInterface` / `JitsiMeetingProvider`) with role/department/invitation access control.
+   - **Prayer Requests**: Confidential inbox and status workflow.
+   - **Giving & Finance**: `GHS` amounts stored in minor units (pesewas), dual-control approval, balanced double-entry journal entries, and printable official receipts.
+   - **System Settings & Audit Logs**: Full UI/branding configurability and tamper-evident audit trail.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Technology Stack
 
-## Laravel Sponsors
+- **Backend**: Laravel 12, PHP 8.2+
+- **Database**: MySQL 8.0+ (SQLite `:memory:` for PHPUnit)
+- **Permissions**: Spatie Laravel Permission (`spatie/laravel-permission`)
+- **Frontend**: Blade, Tailwind CSS v4, Vite, Montserrat & Lora typography
+- **Online Meetings**: Jitsi Meet (modular `MeetingProviderInterface`)
+- **Timezone & Currency**: `Africa/Accra`, `GHS` (pesewas)
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+---
 
-### Premium Partners
+## Local Setup (XAMPP / Windows or Linux)
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+1. **Clone & Install Dependencies**
+   ```bash
+   git clone https://github.com/Legendbwoy/LIVINGWORD.git livingword-ministry
+   cd livingword-ministry
+   composer install
+   npm install
+   ```
 
-## Contributing
+2. **Environment & Database**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+   Configure MySQL in `.env`:
+   ```env
+   APP_TIMEZONE=Africa/Accra
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=livingword_ministry
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+3. **Migrate, Seed & Link Storage**
+   ```bash
+   php artisan migrate --seed
+   php artisan storage:link
+   npm run build
+   ```
 
-## Code of Conduct
+4. **Scheduler (Monthly Theme Auto-Activation)**
+   Run Laravel's scheduler via cron (`* * * * * php artisan schedule:run`), or trigger manually:
+   ```bash
+   php artisan themes:activate
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## Seeded Demo Accounts
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+| Role | Email | Password |
+| :--- | :--- | :--- |
+| Super Administrator | `admin@livingword.org` | `Password123!` |
+| Member | `grace.owusu@livingword.org` | `Password123!` |
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## Running Automated Tests
+
+```bash
+php artisan test
+```
+
+Test suites cover public routes, RBAC & portal isolation, invitation activation, CSV duplicate detection & commit, `themes:activate`, program capacity, Jitsi & chat authorization, double-entry finance, CRUD operations, system settings, QR check-in, live chat polling, printable receipts, and file uploads.
