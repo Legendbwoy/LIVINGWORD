@@ -45,7 +45,7 @@
                     <div class="text-xs text-slate-blue/70">{{ $m->starts_at->timezone('Africa/Accra')->format('M j, Y g:i A') }} • Room: <code>{{ $m->provider_room_id }}</code> • Status: <strong>{{ $m->status }}</strong></div>
                 </div>
                 <div class="flex items-center gap-3">
-                    <a href="{{ route('member.meetings.join', $m) }}" class="bg-gold text-white text-xs font-semibold px-4 py-2 rounded-lg">Join Room</a>
+                    <a href="{{ route('admin.meetings.join', $m) }}" class="bg-gold text-white text-xs font-semibold px-4 py-2 rounded-lg">Join Room</a>
                     <form method="POST" action="{{ route('admin.meetings.destroy', $m) }}" onsubmit="return confirm('Delete meeting?')">
                         @csrf
                         @method('DELETE')

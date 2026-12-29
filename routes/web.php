@@ -33,8 +33,8 @@ Route::middleware('guest')->group(function () {
 });
 Route::post('/logout', [AuthController::class, 'logout'])->middleware('auth')->name('logout');
 
-// Member Portal
-Route::middleware('auth')->group(function () {
+// Member Portal (Strictly restricted to Member role; Staff/Admins use Admin Console)
+Route::middleware(['auth', 'role:Member'])->group(function () {
     Route::get('/dashboard', [MemberPortalController::class, 'dashboard'])->name('member.dashboard');
     Route::get('/profile', [MemberPortalController::class, 'profile'])->name('member.profile');
     Route::put('/profile', [MemberPortalController::class, 'updateProfile'])->name('member.profile.update');
@@ -137,6 +137,7 @@ Route::prefix('admin')
         Route::middleware('permission:meetings.manage')->group(function () {
             Route::get('/meetings', [AdminController::class, 'meetings'])->name('meetings');
             Route::post('/meetings', [AdminController::class, 'storeMeeting'])->name('meetings.store');
+            Route::get('/meetings/{meeting}/join', [AdminController::class, 'joinMeeting'])->name('meetings.join');
             Route::put('/meetings/{meeting}', [AdminController::class, 'updateMeeting'])->name('meetings.update');
             Route::post('/meetings/{meeting}/notify', [AdminController::class, 'notifyMeeting'])->name('meetings.notify');
             Route::delete('/meetings/{meeting}', [AdminController::class, 'destroyMeeting'])->name('meetings.destroy');
@@ -150,6 +151,7 @@ Route::prefix('admin')
 
         Route::middleware('permission:finance.reports')->group(function () {
             Route::get('/finance', [AdminController::class, 'finance'])->name('finance');
+            Route::get('/finance/receipts/{receipt}', [MemberPortalController::class, 'showReceipt'])->name('finance.receipt');
         });
         Route::post('/finance', [AdminController::class, 'storePayment'])->middleware('permission:finance.record')->name('finance.store');
         Route::post('/finance/{payment}/approve', [AdminController::class, 'approvePayment'])->middleware('permission:finance.approve')->name('finance.approve');

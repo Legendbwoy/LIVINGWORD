@@ -750,6 +750,14 @@ class AdminController extends Controller
         return view('admin.meetings', compact('meetings', 'departments'));
     }
 
+    public function joinMeeting(Meeting $meeting, MeetingProviderInterface $provider)
+    {
+        $user = Auth::user();
+        $joinUrl = $provider->generateJoinUrl($meeting, $user);
+
+        return view('admin.meeting-room', compact('meeting', 'joinUrl', 'user'));
+    }
+
     public function storeMeeting(Request $request, MeetingProviderInterface $provider)
     {
         $data = $request->validate([

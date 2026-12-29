@@ -67,7 +67,7 @@
                     </td>
                     <td class="px-4 py-3 text-xs font-mono">
                         @if($p->receipt)
-                            <a href="{{ route('member.receipt', $p->receipt) }}" class="text-gold-dark font-semibold hover:underline">
+                            <a href="{{ route('admin.finance.receipt', $p->receipt) }}" class="text-gold-dark font-semibold hover:underline">
                                 {{ $p->receipt->receipt_number }}
                             </a>
                         @else

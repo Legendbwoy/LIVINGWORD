@@ -85,9 +85,10 @@
             <div class="flex items-center gap-4 text-sm">
                 <a href="{{ route('home') }}" class="text-slate-blue hover:text-gold transition">Public Site</a>
                 @if(auth()->user()->isStaffOrAdmin())
-                    <a href="{{ route('admin.dashboard') }}" class="text-xs font-semibold px-3 py-1.5 rounded bg-navy text-gold">Admin Console</a>
+                    <span class="text-xs font-semibold px-3 py-1.5 rounded bg-navy text-gold">Admin Console</span>
+                @else
+                    <span class="text-xs font-semibold px-3 py-1.5 rounded bg-gold/15 text-gold-dark">Member Portal</span>
                 @endif
-                <a href="{{ route('member.dashboard') }}" class="text-xs font-semibold px-3 py-1.5 rounded bg-gold/15 text-gold-dark">Member Portal</a>
             </div>
         </header>
 

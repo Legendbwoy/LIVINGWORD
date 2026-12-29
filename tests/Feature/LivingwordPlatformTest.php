@@ -52,9 +52,10 @@ class LivingwordPlatformTest extends TestCase
         $this->get('/admin/dashboard')->assertRedirect('/login');
     }
 
-    public function test_regular_member_cannot_access_admin_dashboard(): void
+    public function test_regular_member_cannot_access_admin_dashboard_and_admin_cannot_access_member_portal(): void
     {
         $memberUser = User::where('email', 'grace.owusu@livingword.org')->firstOrFail();
+        $adminUser = User::where('email', 'admin@livingword.org')->firstOrFail();
 
         $this->actingAs($memberUser)
             ->get('/dashboard')
@@ -62,6 +63,14 @@ class LivingwordPlatformTest extends TestCase
 
         $this->actingAs($memberUser)
             ->get('/admin/dashboard')
+            ->assertStatus(403);
+
+        $this->actingAs($adminUser)
+            ->get('/admin/dashboard')
+            ->assertStatus(200);
+
+        $this->actingAs($adminUser)
+            ->get('/dashboard')
             ->assertStatus(403);
     }
 
@@ -140,10 +149,14 @@ class LivingwordPlatformTest extends TestCase
             'status' => 'registration_open',
         ]);
 
-        $adminUser = User::where('email', 'admin@livingword.org')->firstOrFail();
+        $kofi = Member::where('member_number', 'LWM-2026-0003')->firstOrFail();
+        $kofiUser = app(InvitationService::class)->activate(
+            app(InvitationService::class)->createForMember($kofi)['invitation'],
+            'SecretPass123!'
+        );
         $memberUser = User::where('email', 'grace.owusu@livingword.org')->firstOrFail();
 
-        $this->actingAs($adminUser)
+        $this->actingAs($kofiUser)
             ->post("/programs/{$program->id}/register")
             ->assertSessionHas('success');
 
