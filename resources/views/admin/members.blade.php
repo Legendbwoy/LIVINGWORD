@@ -39,8 +39,11 @@
             @endforeach
         </select>
         <div class="sm:col-span-3">
-            <label class="block text-xs font-semibold text-navy mb-1">Profile Photo (Optional)</label>
-            <input type="file" name="profile_photo" accept="image/*" class="text-xs border border-navy/20 rounded-lg p-1.5 w-full bg-offwhite">
+            <x-image-upload
+                name="profile_photo"
+                label="Profile Photo (Optional)"
+                hint="JPG, PNG or WebP up to 2MB"
+            />
         </div>
         <button type="submit" class="sm:col-span-3 bg-navy text-white font-semibold py-2.5 rounded-lg text-sm">Save Member Record</button>
     </form>

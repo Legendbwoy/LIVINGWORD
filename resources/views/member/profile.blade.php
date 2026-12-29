@@ -26,10 +26,12 @@
     <form method="POST" action="{{ route('member.profile.update') }}" enctype="multipart/form-data" class="space-y-4">
         @csrf
         @method('PUT')
-        <div>
-            <label class="block text-sm font-semibold text-navy mb-1">Profile Photo</label>
-            <input type="file" name="profile_photo" accept="image/*" class="text-xs border border-navy/20 rounded-lg p-2 w-full bg-offwhite">
-        </div>
+        <x-image-upload
+            name="profile_photo"
+            label="Profile Photo"
+            hint="Square portrait recommended (JPG, PNG, WebP)"
+            :current="$member->profile_photo"
+        />
         <div>
             <label class="block text-sm font-semibold text-navy mb-1">Phone Number</label>
             <input type="text" name="phone" value="{{ old('phone', $member->phone) }}" required class="w-full rounded-lg border border-navy/20 px-3.5 py-2 text-sm">
