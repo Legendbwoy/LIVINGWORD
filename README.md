@@ -1,4 +1,4 @@
-# LIVINGWORD MINISTRY — Digital Ministry Platform
+# LIVINGWORD CHRISTIAN FELLOWSHIP — Digital Ministry Platform
 
 > **Until Men Become!**  
 > A unified Laravel digital ministry platform combining a public-facing ministry website, invitation-only member portal, spiritual content management, Jitsi online meetings, community chat, attendance tracking, prayer requests, and double-entry giving/finance.

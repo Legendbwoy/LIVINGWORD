@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'Bulk Member Import — LIVINGWORD MINISTRY')
+@section('title', 'Bulk Member Import — LIVINGWORD CHRISTIAN FELLOWSHIP')
 @section('header', 'Bulk Member CSV Import')
 @section('sidebar')
     @include('admin._sidebar')

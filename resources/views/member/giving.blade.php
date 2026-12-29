@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'My Giving & Receipts — LIVINGWORD MINISTRY')
+@section('title', 'My Giving & Receipts — LIVINGWORD CHRISTIAN FELLOWSHIP')
 @section('header', 'My Giving History')
 @section('sidebar')
     @include('member._sidebar')

@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'Online Meetings — LIVINGWORD MINISTRY')
+@section('title', 'Online Meetings — LIVINGWORD CHRISTIAN FELLOWSHIP')
 @section('header', 'Jitsi Online Meetings')
 @section('sidebar')
     @include('member._sidebar')

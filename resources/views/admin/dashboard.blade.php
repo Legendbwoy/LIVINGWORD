@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'Admin Dashboard — LIVINGWORD MINISTRY')
+@section('title', 'Admin Dashboard — LIVINGWORD CHRISTIAN FELLOWSHIP')
 @section('header', 'Ministry Administration & Analytics')
 @section('sidebar')
     @include('admin._sidebar')

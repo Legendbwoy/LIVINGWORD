@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'Community Chat — LIVINGWORD MINISTRY')
+@section('title', 'Community Chat — LIVINGWORD CHRISTIAN FELLOWSHIP')
 @section('header', 'Members Community & Chat')
 @section('sidebar')
     @include('member._sidebar')

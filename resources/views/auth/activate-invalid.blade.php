@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Invalid Invitation — LIVINGWORD MINISTRY')
+@section('title', 'Invalid Invitation — LIVINGWORD CHRISTIAN FELLOWSHIP')
 
 @section('content')
 <div class="max-w-md mx-auto px-4 py-20 text-center">

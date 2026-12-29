@@ -967,8 +967,8 @@ class AdminController extends Controller
         $data = $request->validate(['test_email' => ['required', 'email']]);
 
         \Illuminate\Support\Facades\Mail::raw(
-            'This is a test email from LIVINGWORD MINISTRY platform verifying your SMTP configuration.',
-            fn ($m) => $m->to($data['test_email'])->subject('LIVINGWORD MINISTRY — SMTP Test')
+            'This is a test email from LIVINGWORD CHRISTIAN FELLOWSHIP platform verifying your SMTP configuration.',
+            fn ($m) => $m->to($data['test_email'])->subject('LIVINGWORD CHRISTIAN FELLOWSHIP — SMTP Test')
         );
 
         AuditLog::record('comms.test_email_sent', null, ['to' => $data['test_email']]);
@@ -980,7 +980,7 @@ class AdminController extends Controller
     {
         $data = $request->validate(['test_phone' => ['required', 'string', 'max:30']]);
 
-        $result = $sms->send($data['test_phone'], 'LIVINGWORD MINISTRY: Your SMS API configuration is working!');
+        $result = $sms->send($data['test_phone'], 'LIVINGWORD CHRISTIAN FELLOWSHIP: Your SMS API configuration is working!');
 
         if (!$result['ok']) {
             return back()->withErrors(['sms' => 'SMS test failed: ' . ($result['detail'] ?? 'Unknown error')]);

@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'System Settings & Branding — LIVINGWORD MINISTRY')
+@section('title', 'System Settings & Branding — LIVINGWORD CHRISTIAN FELLOWSHIP')
 @section('header', 'System Settings, Branding & Appearance')
 @section('sidebar')
     @include('admin._sidebar')

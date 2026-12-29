@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'Weekly Highlights — LIVINGWORD MINISTRY')
+@section('title', 'Weekly Highlights — LIVINGWORD CHRISTIAN FELLOWSHIP')
 @section('header', 'Weekly Spiritual Highlights')
 @section('sidebar')
     @include('admin._sidebar')

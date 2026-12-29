@@ -12,7 +12,7 @@ class SiteSettingsService
     public function defaults(): array
     {
         return [
-            'ministry_name' => 'LIVINGWORD MINISTRY',
+            'ministry_name' => 'LIVINGWORD CHRISTIAN FELLOWSHIP',
             'ministry_short_name' => 'LIVINGWORD',
             'ministry_slogan' => 'Until Men Become!',
             'logo_path' => 'images/livingword-logo-horizontal.png',
@@ -20,10 +20,10 @@ class SiteSettingsService
             'accent_color' => '#C88A2B',
 
             'announcement_enabled' => '1',
-            'announcement_text' => 'LIVINGWORD MINISTRY — UNTIL MEN BECOME! • Explore upcoming programs & weekly highlights',
+            'announcement_text' => 'LIVINGWORD CHRISTIAN FELLOWSHIP — UNTIL MEN BECOME! • Explore upcoming programs & weekly highlights',
             'announcement_url' => '/programs',
 
-            'hero_badge' => 'LIVINGWORD MINISTRY • Accra, Ghana',
+            'hero_badge' => 'LIVINGWORD CHRISTIAN FELLOWSHIP • Accra, Ghana',
             'hero_title' => 'UNTIL MEN BECOME!',
             'hero_subtitle' => 'A ministry committed to spiritual growth, transformation, and purpose — raising mature believers through the Word, fellowship, and service.',
             'hero_cta_text' => 'Discover Our Ministry',
@@ -53,7 +53,7 @@ class SiteSettingsService
             'mail_username' => '',
             'mail_password' => '',
             'mail_from_address' => env('MAIL_FROM_ADDRESS', 'ministry@livingword.org'),
-            'mail_from_name' => env('MAIL_FROM_NAME', 'LIVINGWORD MINISTRY'),
+            'mail_from_name' => env('MAIL_FROM_NAME', 'LIVINGWORD CHRISTIAN FELLOWSHIP'),
 
             'sms_enabled' => '0',
             'sms_provider' => 'log',

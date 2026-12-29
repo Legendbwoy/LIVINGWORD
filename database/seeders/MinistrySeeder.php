@@ -369,7 +369,7 @@ class MinistrySeeder extends Seeder
             Message::create([
                 'conversation_id' => $generalChat->id,
                 'sender_user_id' => $adminUser->id,
-                'body' => 'Welcome to LIVINGWORD MINISTRY digital fellowship! Share your reflections on this month\'s theme: THE POWER OF BECOMING (Romans 12:2).',
+                'body' => 'Welcome to LIVINGWORD CHRISTIAN FELLOWSHIP digital fellowship! Share your reflections on this month\'s theme: THE POWER OF BECOMING (Romans 12:2).',
                 'message_type' => 'announcement',
             ]);
             Message::create([

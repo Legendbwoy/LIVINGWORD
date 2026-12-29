@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'Sermon Library — LIVINGWORD MINISTRY')
+@section('title', 'Sermon Library — LIVINGWORD CHRISTIAN FELLOWSHIP')
 @section('header', 'Sermon & Media Library')
 @section('sidebar')
     @include('admin._sidebar')

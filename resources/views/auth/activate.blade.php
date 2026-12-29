@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'Activate Your Account — LIVINGWORD MINISTRY')
+@section('title', 'Activate Your Account — LIVINGWORD CHRISTIAN FELLOWSHIP')
 
 @section('content')
 <div class="max-w-md mx-auto px-4 py-16">
@@ -36,7 +36,7 @@
             </div>
             <label class="flex items-start gap-2.5 text-xs text-slate-blue leading-relaxed">
                 <input type="checkbox" name="accept_privacy" value="1" required class="mt-0.5 rounded border-navy/30 text-gold">
-                <span>I confirm my membership details and consent to LIVINGWORD MINISTRY processing my member profile in accordance with applicable privacy standards.</span>
+                <span>I confirm my membership details and consent to LIVINGWORD CHRISTIAN FELLOWSHIP processing my member profile in accordance with applicable privacy standards.</span>
             </label>
             <button type="submit" class="w-full bg-gold hover:bg-gold-dark text-white font-semibold py-3 rounded-lg transition shadow-sm">
                 Activate My Member Account

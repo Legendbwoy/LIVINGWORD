@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'Monthly Themes — LIVINGWORD MINISTRY')
+@section('title', 'Monthly Themes — LIVINGWORD CHRISTIAN FELLOWSHIP')
 @section('header', 'Monthly Theme Management (Africa/Accra)')
 @section('sidebar')
     @include('admin._sidebar')

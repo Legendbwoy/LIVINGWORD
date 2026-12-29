@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'Giving & Finance — LIVINGWORD MINISTRY')
+@section('title', 'Giving & Finance — LIVINGWORD CHRISTIAN FELLOWSHIP')
 @section('header', 'Giving, Double-Entry Ledger & Receipts (GHS)')
 @section('sidebar')
     @include('admin._sidebar')

@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'Member Dashboard — LIVINGWORD MINISTRY')
+@section('title', 'Member Dashboard — LIVINGWORD CHRISTIAN FELLOWSHIP')
 @section('header', 'Welcome, ' . $user->name)
 @section('sidebar')
     @include('member._sidebar')

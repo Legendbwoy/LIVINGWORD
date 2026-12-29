@@ -31,7 +31,7 @@ class EnhancementsTest extends TestCase
         $admin = User::where('email', 'admin@livingword.org')->firstOrFail();
 
         $this->actingAs($admin)->put('/admin/settings', [
-            'ministry_name' => 'LIVINGWORD MINISTRY',
+            'ministry_name' => 'LIVINGWORD CHRISTIAN FELLOWSHIP',
             'ministry_short_name' => 'LIVINGWORD',
             'ministry_slogan' => 'Until Men Become!',
             'primary_color' => '#111D30',

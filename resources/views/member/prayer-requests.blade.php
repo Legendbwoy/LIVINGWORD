@@ -1,5 +1,5 @@
 @extends('layouts.portal')
-@section('title', 'Prayer Requests — LIVINGWORD MINISTRY')
+@section('title', 'Prayer Requests — LIVINGWORD CHRISTIAN FELLOWSHIP')
 @section('header', 'Prayer & Counselling Requests')
 @section('sidebar')
     @include('member._sidebar')

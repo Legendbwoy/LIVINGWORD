@@ -87,7 +87,7 @@ class AuthController extends Controller
         $user = $invitations->activate($invitation, $validated['password']);
         Auth::login($user);
 
-        return redirect()->route('member.dashboard')->with('success', 'Welcome to LIVINGWORD MINISTRY! Your member account is now active.');
+        return redirect()->route('member.dashboard')->with('success', 'Welcome to LIVINGWORD CHRISTIAN FELLOWSHIP! Your member account is now active.');
     }
 
     public function showForgotPassword()
