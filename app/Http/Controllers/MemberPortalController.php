@@ -14,6 +14,8 @@ use App\Models\PrayerRequest;
 use App\Models\Program;
 use App\Models\ProgramRegistration;
 use App\Models\Receipt;
+use App\Models\Sermon;
+use App\Models\WeeklyHighlight;
 use App\Services\Meetings\MeetingProviderInterface;
 use App\Services\Themes\ThemeActivationService;
 use Illuminate\Http\Request;
@@ -277,6 +279,34 @@ class MemberPortalController extends Controller
             : collect();
 
         return view('member.attendance', compact('records'));
+    }
+
+    public function highlights(ThemeActivationService $themeService)
+    {
+        $activeTheme = $themeService->currentActiveTheme();
+        $highlights = WeeklyHighlight::with('monthlyTheme')
+            ->published()
+            ->orderByDesc('published_at')
+            ->paginate(8);
+
+        return view('member.highlights', compact('activeTheme', 'highlights'));
+    }
+
+    public function programs()
+    {
+        $upcoming = Program::upcoming()->get();
+        $myRegistrations = Auth::user()->member
+            ? Auth::user()->member->programRegistrations()->pluck('program_id')->toArray()
+            : [];
+
+        return view('member.programs', compact('upcoming', 'myRegistrations'));
+    }
+
+    public function sermons()
+    {
+        $sermons = Sermon::with('category')->publishedPublic()->latest('sermon_date')->paginate(9);
+
+        return view('member.sermons', compact('sermons'));
     }
 
     public function qrCheckin(AttendanceSession $session, string $token)

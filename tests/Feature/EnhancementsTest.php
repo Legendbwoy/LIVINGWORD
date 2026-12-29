@@ -105,4 +105,16 @@ class EnhancementsTest extends TestCase
         $this->post('/forgot-password', ['email' => 'grace.owusu@livingword.org'])
             ->assertSessionHas('success');
     }
+
+    public function test_member_portal_navigation_stays_inside_portal_layout(): void
+    {
+        $member = User::where('email', 'grace.owusu@livingword.org')->firstOrFail();
+
+        foreach (['/portal/highlights', '/portal/programs', '/portal/sermons'] as $uri) {
+            $this->actingAs($member)
+                ->get($uri)
+                ->assertStatus(200)
+                ->assertSee('Sign Out');
+        }
+    }
 }

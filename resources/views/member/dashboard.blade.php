@@ -19,7 +19,7 @@
                     <div class="text-xs font-bold text-gold uppercase">Week {{ $latestHighlight->week_number }} Highlight</div>
                     <div class="font-display font-bold text-base mt-1">{{ $latestHighlight->title }}</div>
                     <p class="text-xs text-white/80 mt-1 line-clamp-2">{{ $latestHighlight->body }}</p>
-                    <a href="{{ route('highlights') }}" class="inline-block mt-2 text-xs font-semibold text-gold hover:underline">Read Full Devotional &rarr;</a>
+                    <a href="{{ route('member.highlights') }}" class="inline-block mt-2 text-xs font-semibold text-gold hover:underline">Read Full Devotional &rarr;</a>
                 </div>
             @endif
         @else
@@ -75,7 +75,7 @@
     <div class="bg-white rounded-2xl border border-navy/10 p-6 shadow-sm">
         <div class="flex items-center justify-between mb-4">
             <h3 class="font-display font-bold text-lg text-navy">Upcoming Programs</h3>
-            <a href="{{ route('programs') }}" class="text-xs font-semibold text-gold-dark hover:underline">View All &rarr;</a>
+            <a href="{{ route('member.programs') }}" class="text-xs font-semibold text-gold-dark hover:underline">View All &rarr;</a>
         </div>
         <div class="space-y-3">
             @forelse($upcomingPrograms as $program)

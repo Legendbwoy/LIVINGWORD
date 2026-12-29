@@ -38,6 +38,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [MemberPortalController::class, 'dashboard'])->name('member.dashboard');
     Route::get('/profile', [MemberPortalController::class, 'profile'])->name('member.profile');
     Route::put('/profile', [MemberPortalController::class, 'updateProfile'])->name('member.profile.update');
+    Route::get('/portal/highlights', [MemberPortalController::class, 'highlights'])->name('member.highlights');
+    Route::get('/portal/programs', [MemberPortalController::class, 'programs'])->name('member.programs');
+    Route::get('/portal/sermons', [MemberPortalController::class, 'sermons'])->name('member.sermons');
     Route::post('/programs/{program}/register', [MemberPortalController::class, 'registerProgram'])->name('member.programs.register');
 
     Route::get('/meetings', [MemberPortalController::class, 'meetings'])->name('member.meetings');

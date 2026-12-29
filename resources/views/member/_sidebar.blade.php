@@ -2,9 +2,9 @@
     $links = [
         ['route' => 'member.dashboard', 'label' => 'Dashboard'],
         ['route' => 'member.profile', 'label' => 'My Profile'],
-        ['route' => 'highlights', 'label' => 'Weekly Highlights'],
-        ['route' => 'programs', 'label' => 'Programs & Events'],
-        ['route' => 'sermons', 'label' => 'Sermon Library'],
+        ['route' => 'member.highlights', 'label' => 'Weekly Highlights'],
+        ['route' => 'member.programs', 'label' => 'Programs & Events'],
+        ['route' => 'member.sermons', 'label' => 'Sermon Library'],
         ['route' => 'member.meetings', 'label' => 'Online Meetings (Jitsi)'],
         ['route' => 'member.community', 'label' => 'Community Chat'],
         ['route' => 'member.prayer', 'label' => 'Prayer Requests'],
