@@ -147,4 +147,22 @@ class EnhancementsTest extends TestCase
             'caption' => 'Worship Highlights',
         ]);
     }
+
+    public function test_pwa_manifest_icons_and_install_modal_are_present(): void
+    {
+        $this->assertFileExists(public_path('manifest.webmanifest'));
+        $this->assertFileExists(public_path('sw.js'));
+        $this->assertFileExists(public_path('images/pwa-icon-192.png'));
+        $this->assertFileExists(public_path('images/pwa-icon-512.png'));
+
+        $manifest = json_decode(file_get_contents(public_path('manifest.webmanifest')), true);
+        $this->assertSame('LIVINGWORD CHRISTIAN FELLOWSHIP', $manifest['name']);
+        $this->assertSame('standalone', $manifest['display']);
+
+        $this->get('/')
+            ->assertStatus(200)
+            ->assertSee('manifest.webmanifest')
+            ->assertSee('pwa-install-modal')
+            ->assertSee('Install Mobile App');
+    }
 }

@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="{{ $siteSettings['primary_color'] }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/pwa-icon-192.png') }}">
     <title>@yield('title', 'Portal — LIVINGWORD CHRISTIAN FELLOWSHIP')</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,7 +86,11 @@
                 </button>
                 <div class="font-display font-bold text-navy text-base sm:text-lg truncate">@yield('header', 'Ministry Portal')</div>
             </div>
-            <div class="flex items-center gap-4 text-sm">
+            <div class="flex items-center gap-3 text-sm">
+                <button type="button" onclick="openPwaModal()" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border border-navy/15 text-navy hover:border-gold transition">
+                    <svg class="w-3.5 h-3.5 text-gold-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span>Install App</span>
+                </button>
                 <a href="{{ route('home') }}" class="text-slate-blue hover:text-gold transition">Public Site</a>
                 @if(auth()->user()->isStaffOrAdmin())
                     <span class="text-xs font-semibold px-3 py-1.5 rounded bg-navy text-gold">Admin Console</span>
@@ -114,5 +122,7 @@
             @yield('content')
         </main>
     </div>
+
+    <x-pwa-install-modal />
 </body>
 </html>

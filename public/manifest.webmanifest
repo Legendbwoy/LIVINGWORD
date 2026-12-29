@@ -1,0 +1,25 @@
+{
+  "name": "LIVINGWORD CHRISTIAN FELLOWSHIP",
+  "short_name": "LivingWord",
+  "description": "Until Men Become! — Digital ministry platform for fellowship, teachings, online meetings, and community.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0B1220",
+  "theme_color": "#111D30",
+  "icons": [
+    {
+      "src": "/images/pwa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/images/pwa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

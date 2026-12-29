@@ -3,6 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="{{ $siteSettings['primary_color'] }}">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+    <link rel="apple-touch-icon" href="{{ asset('images/pwa-icon-192.png') }}">
     <title>@yield('title', $siteSettings['ministry_name'] . ' — ' . $siteSettings['ministry_slogan'])</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,7 +108,12 @@
                     @endforeach
                 </nav>
             </div>
-            <div class="pt-6 border-t border-white/10">
+            <div class="pt-6 border-t border-white/10 space-y-2.5">
+                <button type="button" onclick="document.getElementById('mobile-drawer').classList.add('hidden'); openPwaModal();"
+                        class="w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold py-3 rounded-xl text-sm">
+                    <svg class="w-4 h-4 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                    <span>Install Mobile App</span>
+                </button>
                 @auth
                     <a href="{{ auth()->user()->isStaffOrAdmin() ? route('admin.dashboard') : route('member.dashboard') }}"
                        class="block w-full text-center bg-gradient-to-r from-gold to-gold-dark text-white font-semibold py-3.5 rounded-xl shadow-lg">
@@ -174,6 +184,12 @@
                     <li>{{ $siteSettings['contact_email'] }}</li>
                     <li>{{ $siteSettings['contact_phone'] }}</li>
                     <li class="pt-1"><a href="{{ route('contact') }}" class="text-gold font-semibold hover:underline">Contact &amp; Service Times &rarr;</a></li>
+                    <li class="pt-1">
+                        <button type="button" onclick="openPwaModal()" class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/10 hover:bg-gold text-white transition">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            <span>Install Mobile App</span>
+                        </button>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -181,5 +197,7 @@
             &copy; {{ date('Y') }} {{ $siteSettings['ministry_name'] }}. {{ $siteSettings['ministry_slogan'] }} All rights reserved.
         </div>
     </footer>
+
+    <x-pwa-install-modal />
 </body>
 </html>
