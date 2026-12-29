@@ -113,6 +113,7 @@ Route::prefix('admin')
             Route::put('/programs/{program}', [AdminController::class, 'updateProgram'])->name('programs.update');
             Route::delete('/programs/{program}', [AdminController::class, 'destroyProgram'])->name('programs.destroy');
             Route::post('/programs/{program}/media', [AdminController::class, 'storeProgramMedia'])->name('programs.media');
+            Route::post('/programs/{program}/notify', [AdminController::class, 'notifyProgram'])->name('programs.notify');
             Route::delete('/program-media/{media}', [AdminController::class, 'destroyProgramMedia'])->name('programs.media.destroy');
         });
 
@@ -137,6 +138,7 @@ Route::prefix('admin')
             Route::get('/meetings', [AdminController::class, 'meetings'])->name('meetings');
             Route::post('/meetings', [AdminController::class, 'storeMeeting'])->name('meetings.store');
             Route::put('/meetings/{meeting}', [AdminController::class, 'updateMeeting'])->name('meetings.update');
+            Route::post('/meetings/{meeting}/notify', [AdminController::class, 'notifyMeeting'])->name('meetings.notify');
             Route::delete('/meetings/{meeting}', [AdminController::class, 'destroyMeeting'])->name('meetings.destroy');
         });
 

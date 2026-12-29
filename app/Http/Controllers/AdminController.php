@@ -556,6 +556,45 @@ class AdminController extends Controller
         return back()->with('success', 'Gallery photo removed.');
     }
 
+    public function notifyProgram(Request $request, Program $program, SmsProviderInterface $sms)
+    {
+        $data = $request->validate([
+            'channel' => ['required', 'in:email,sms,both'],
+            'email_subject' => ['required_if:channel,email,both', 'nullable', 'string', 'max:180'],
+            'email_body' => ['required_if:channel,email,both', 'nullable', 'string', 'max:3000'],
+            'sms_body' => ['required_if:channel,sms,both', 'nullable', 'string', 'max:480'],
+        ]);
+
+        $members = Member::where('status', 'active')->get();
+        $sentCount = 0;
+
+        foreach ($members as $member) {
+            $vars = [
+                '{member_name}' => $member->first_name,
+                '{title}' => $program->title,
+                '{date}' => $program->starts_at->timezone('Africa/Accra')->format('D, M j, Y g:i A'),
+                '{venue}' => $program->venue ?? 'Online',
+            ];
+
+            if (in_array($data['channel'], ['email', 'both']) && $member->email) {
+                $subject = strtr($data['email_subject'] ?? $program->title, $vars);
+                $body = strtr($data['email_body'] ?? '', $vars);
+                \Illuminate\Support\Facades\Mail::raw($body, fn ($m) => $m->to($member->email)->subject($subject));
+            }
+
+            if (in_array($data['channel'], ['sms', 'both']) && $member->phone) {
+                $smsText = strtr($data['sms_body'] ?? '', $vars);
+                $sms->send($member->phone, $smsText);
+            }
+
+            $sentCount++;
+        }
+
+        AuditLog::record('program.notified', $program, ['channel' => $data['channel'], 'recipients' => $sentCount]);
+
+        return back()->with('success', "Notification sent to {$sentCount} active member(s) via {$data['channel']}.");
+    }
+
     public function attendance()
     {
         $sessions = AttendanceSession::with(['program', 'records.member'])->latest('starts_at')->get();
@@ -761,6 +800,49 @@ class AdminController extends Controller
         return back()->with('success', 'Meeting deleted.');
     }
 
+    public function notifyMeeting(Request $request, Meeting $meeting, SmsProviderInterface $sms)
+    {
+        $data = $request->validate([
+            'channel' => ['required', 'in:email,sms,both'],
+            'email_subject' => ['required_if:channel,email,both', 'nullable', 'string', 'max:180'],
+            'email_body' => ['required_if:channel,email,both', 'nullable', 'string', 'max:3000'],
+            'sms_body' => ['required_if:channel,sms,both', 'nullable', 'string', 'max:480'],
+        ]);
+
+        $members = $meeting->access_type === 'department' && $meeting->department_id
+            ? Member::whereHas('departments', fn ($q) => $q->where('departments.id', $meeting->department_id))->get()
+            : Member::where('status', 'active')->get();
+
+        $joinUrl = route('member.meetings.join', $meeting);
+        $sentCount = 0;
+
+        foreach ($members as $member) {
+            $vars = [
+                '{member_name}' => $member->first_name,
+                '{title}' => $meeting->title,
+                '{date}' => $meeting->starts_at->timezone('Africa/Accra')->format('D, M j, Y g:i A'),
+                '{join_url}' => $joinUrl,
+            ];
+
+            if (in_array($data['channel'], ['email', 'both']) && $member->email) {
+                $subject = strtr($data['email_subject'] ?? $meeting->title, $vars);
+                $body = strtr($data['email_body'] ?? '', $vars);
+                \Illuminate\Support\Facades\Mail::raw($body, fn ($m) => $m->to($member->email)->subject($subject));
+            }
+
+            if (in_array($data['channel'], ['sms', 'both']) && $member->phone) {
+                $smsText = strtr($data['sms_body'] ?? '', $vars);
+                $sms->send($member->phone, $smsText);
+            }
+
+            $sentCount++;
+        }
+
+        AuditLog::record('meeting.notified', $meeting, ['channel' => $data['channel'], 'recipients' => $sentCount]);
+
+        return back()->with('success', "Meeting notification sent to {$sentCount} member(s) via {$data['channel']}.");
+    }
+
     // --- PRAYER & FINANCE ---
     public function prayerRequests()
     {
@@ -901,6 +983,7 @@ class AdminController extends Controller
             'hero_secondary_cta_text' => ['nullable', 'string', 'max:80'],
             'hero_secondary_cta_url' => ['nullable', 'string', 'max:255'],
             'about_vision' => ['nullable', 'string', 'max:1000'],
+            'about_mission' => ['nullable', 'string', 'max:1000'],
             'contact_address' => ['nullable', 'string', 'max:255'],
             'contact_email' => ['nullable', 'email', 'max:150'],
             'contact_phone' => ['nullable', 'string', 'max:60'],
@@ -924,6 +1007,13 @@ class AdminController extends Controller
             'sms_api_key' => ['nullable', 'string', 'max:255'],
             'sms_api_secret' => ['nullable', 'string', 'max:255'],
             'sms_endpoint_url' => ['nullable', 'url', 'max:255'],
+
+            'tpl_event_email_subject' => ['nullable', 'string', 'max:180'],
+            'tpl_event_email_body' => ['nullable', 'string', 'max:2000'],
+            'tpl_event_sms_body' => ['nullable', 'string', 'max:480'],
+            'tpl_meeting_email_subject' => ['nullable', 'string', 'max:180'],
+            'tpl_meeting_email_body' => ['nullable', 'string', 'max:2000'],
+            'tpl_meeting_sms_body' => ['nullable', 'string', 'max:480'],
 
             'logo_file' => ['nullable', 'image', 'max:2048'],
             'hero_bg_file' => ['nullable', 'image', 'max:5120'],

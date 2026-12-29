@@ -74,6 +74,35 @@
                     <button type="submit" class="bg-navy text-white text-xs font-semibold rounded py-1">Update Meeting</button>
                 </form>
             </details>
+
+            <details class="mt-2 pt-2 border-t border-navy/10">
+                <summary class="text-xs font-semibold text-gold-dark cursor-pointer">Send Email / SMS Notification Draft</summary>
+                @php
+                    $mVars = [
+                        '{title}' => $m->title,
+                        '{date}' => $m->starts_at->timezone('Africa/Accra')->format('D, M j, Y g:i A'),
+                        '{join_url}' => route('member.meetings.join', $m),
+                    ];
+                @endphp
+                <form method="POST" action="{{ route('admin.meetings.notify', $m) }}" class="grid gap-3 mt-3 bg-offwhite/70 p-4 rounded-xl border border-navy/10">
+                    @csrf
+                    <div class="flex flex-wrap items-center gap-3">
+                        <label class="text-xs font-semibold text-navy">Channel:</label>
+                        <select name="channel" class="px-3 py-1.5 text-xs">
+                            <option value="both">Email &amp; SMS</option>
+                            <option value="email">Email Only</option>
+                            <option value="sms">SMS Only</option>
+                        </select>
+                    </div>
+                    <input type="text" name="email_subject" value="{{ strtr($siteSettings['tpl_meeting_email_subject'], $mVars) }}" placeholder="Email Subject" class="px-3 py-2 text-xs">
+                    <textarea name="email_body" rows="3" placeholder="Email Message" class="px-3 py-2 text-xs">{{ strtr($siteSettings['tpl_meeting_email_body'], $mVars) }}</textarea>
+                    <textarea name="sms_body" rows="2" placeholder="SMS Message" class="px-3 py-2 text-xs">{{ strtr($siteSettings['tpl_meeting_sms_body'], $mVars) }}</textarea>
+                    <button type="submit" class="inline-flex items-center gap-1.5 bg-gold hover:bg-gold-dark text-white text-xs font-semibold px-4 py-2 rounded-lg w-fit">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                        <span>Send Notification</span>
+                    </button>
+                </form>
+            </details>
         </div>
     @endforeach
 </div>

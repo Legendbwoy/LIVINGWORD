@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Models\Meeting;
+use App\Models\Program;
 use App\Models\User;
 use App\Services\Settings\SiteSettingsService;
 use Database\Seeders\MinistrySeeder;
@@ -94,5 +96,55 @@ class CommsSettingsTest extends TestCase
             ->assertSessionHas('success');
 
         Http::assertSent(fn ($req) => str_contains($req->url(), 'sms.arkesel.com') && $req['sender'] === 'LIVINGWORD');
+    }
+
+    public function test_split_vision_and_mission_display_and_program_meeting_notification_drafts(): void
+    {
+        Http::fake([
+            'https://sms.arkesel.com/*' => Http::response(['status' => 'success'], 200),
+        ]);
+
+        $admin = User::where('email', 'admin@livingword.org')->firstOrFail();
+
+        $this->actingAs($admin)->put('/admin/settings', [
+            'ministry_name' => 'LIVINGWORD CHRISTIAN FELLOWSHIP',
+            'ministry_short_name' => 'LIVINGWORD',
+            'ministry_slogan' => 'Until Men Become!',
+            'primary_color' => '#111D30',
+            'accent_color' => '#C88A2B',
+            'hero_title' => 'UNTIL MEN BECOME!',
+            'jitsi_domain' => 'https://meet.jit.si',
+            'about_vision' => 'A global fellowship transformed by the Word.',
+            'about_mission' => 'Discipling believers in truth and prayer.',
+            'sms_enabled' => '1',
+            'sms_provider' => 'arkesel',
+            'sms_sender_id' => 'LIVINGWORD',
+            'sms_api_key' => 'test-key',
+        ])->assertSessionHas('success');
+
+        $this->get('/about')
+            ->assertStatus(200)
+            ->assertSee('Our Vision')
+            ->assertSee('Our Mission')
+            ->assertSee('A global fellowship transformed by the Word.')
+            ->assertSee('Discipling believers in truth and prayer.');
+
+        $program = Program::firstOrFail();
+        $this->actingAs($admin)->post("/admin/programs/{$program->id}/notify", [
+            'channel' => 'both',
+            'email_subject' => 'Invite: {title}',
+            'email_body' => 'Hello {member_name}, join {title} at {venue}.',
+            'sms_body' => 'Reminder: {title} on {date}',
+        ])->assertSessionHas('success');
+
+        $meeting = Meeting::firstOrFail();
+        $this->actingAs($admin)->post("/admin/meetings/{$meeting->id}/notify", [
+            'channel' => 'both',
+            'email_subject' => 'Join: {title}',
+            'email_body' => 'Hi {member_name}, join at {join_url}',
+            'sms_body' => 'Join {title}: {join_url}',
+        ])->assertSessionHas('success');
+
+        Http::assertSent(fn ($req) => str_contains($req->url(), 'sms.arkesel.com'));
     }
 }

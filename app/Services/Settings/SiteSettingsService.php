@@ -33,8 +33,17 @@ class SiteSettingsService
             'hero_bg_image' => null,
             'hero_speaker_image' => null,
 
-            'about_vision' => 'A digital home for spiritual growth, fellowship, transformation, and ministry administration — equipping believers to grow into the fullness of Christ.',
+            'about_vision' => 'To be a Spirit-led Christian fellowship where every believer is grounded in the Word and transformed into the full stature of Christ.',
+            'about_mission' => 'Equipping believers through sound biblical teaching, intentional discipleship, fervent prayer, and loving fellowship until men become all God ordained.',
             'about_banner_image' => null,
+
+            'tpl_event_email_subject' => 'Upcoming Program: {title}',
+            'tpl_event_email_body' => "Dear {member_name},\n\nYou are warmly invited to {title} on {date} at {venue}.\n\nWe look forward to fellowshipping with you!\n\nLIVINGWORD CHRISTIAN FELLOWSHIP — Until Men Become!",
+            'tpl_event_sms_body' => 'LIVINGWORD: Reminder for {title} on {date} at {venue}. See you there!',
+
+            'tpl_meeting_email_subject' => 'Online Fellowship: {title}',
+            'tpl_meeting_email_body' => "Dear {member_name},\n\nJoin our online meeting \"{title}\" scheduled for {date}.\n\nJoin link: {join_url}\n\nLIVINGWORD CHRISTIAN FELLOWSHIP",
+            'tpl_meeting_sms_body' => 'LIVINGWORD: Online meeting "{title}" starts {date}. Join at: {join_url}',
 
             'contact_address' => 'East Legon, Accra, Ghana',
             'contact_email' => 'ministry@livingword.org',

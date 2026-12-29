@@ -7,6 +7,7 @@ use App\Services\Comms\SmsProviderInterface;
 use App\Services\Meetings\JitsiMeetingProvider;
 use App\Services\Meetings\MeetingProviderInterface;
 use App\Services\Settings\SiteSettingsService;
+use App\Services\System\DatabaseBootstrapService;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -19,8 +20,10 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(SmsProviderInterface::class, SmsManager::class);
     }
 
-    public function boot(SiteSettingsService $settings): void
+    public function boot(SiteSettingsService $settings, DatabaseBootstrapService $bootstrap): void
     {
+        $bootstrap->ensureInitialized();
+
         try {
             if (!app()->runningUnitTests() && Schema::hasTable('settings')) {
                 $all = $settings->all();

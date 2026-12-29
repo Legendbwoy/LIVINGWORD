@@ -11,10 +11,30 @@
     @endif
     <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold mb-2">Our Identity &amp; Mandate</div>
-        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight mb-4">Our Vision, Mandate &amp; Leadership</h1>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl uppercase tracking-tight mb-4">Our Vision, Mission &amp; Leadership</h1>
         <p class="text-base sm:text-lg text-white/80 max-w-2xl mx-auto leading-relaxed">
-            {{ $siteSettings['about_vision'] }}
+            {{ $siteSettings['ministry_name'] }} — {{ $siteSettings['ministry_slogan'] }}
         </p>
+    </div>
+</section>
+
+<!-- Separated Vision & Mission Cards -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-4">
+    <div class="grid md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl border border-navy/10 border-t-[3px] border-t-gold p-7 shadow-xs">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/15 text-gold-dark text-[11px] font-bold uppercase tracking-wider mb-3">
+                Our Vision
+            </div>
+            <h2 class="font-display font-extrabold text-2xl text-navy mb-3">Where We Are Going</h2>
+            <p class="text-sm sm:text-base text-slate-blue/85 leading-relaxed">{{ $siteSettings['about_vision'] }}</p>
+        </div>
+        <div class="bg-[#0B1220] text-white rounded-2xl border border-gold/30 border-t-[3px] border-t-gold p-7 shadow-xs">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/20 text-gold text-[11px] font-bold uppercase tracking-wider mb-3">
+                Our Mission
+            </div>
+            <h2 class="font-display font-extrabold text-2xl text-white mb-3">How We Fulfill It</h2>
+            <p class="text-sm sm:text-base text-white/80 leading-relaxed">{{ $siteSettings['about_mission'] }}</p>
+        </div>
     </div>
 </section>
 

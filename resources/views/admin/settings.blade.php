@@ -156,10 +156,14 @@
             <p class="text-xs text-slate-blue/70">Public contact information, service schedule, social profiles, and Jitsi Meet server.</p>
         </div>
         <div class="p-6 space-y-5">
-            <div class="grid md:grid-cols-2 gap-5 items-start">
+            <div class="grid md:grid-cols-3 gap-5 items-start">
                 <div>
-                    <label class="block text-xs font-semibold text-navy mb-1.5">Ministry Vision Statement</label>
+                    <label class="block text-xs font-semibold text-navy mb-1.5">Vision Statement</label>
                     <textarea name="about_vision" rows="4" class="w-full px-3.5 py-2.5 text-sm">{{ old('about_vision', $current['about_vision']) }}</textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1.5">Mission Statement</label>
+                    <textarea name="about_mission" rows="4" class="w-full px-3.5 py-2.5 text-sm">{{ old('about_mission', $current['about_mission']) }}</textarea>
                 </div>
                 <x-image-upload
                     name="about_banner_file"
@@ -297,6 +301,50 @@
                     label="API Secret / Auth Token (If required)"
                     :placeholder="!empty($current['sms_api_secret']) ? '•••••••• (Saved — leave blank to keep)' : 'Enter Secret'"
                 />
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 6: Default SMS & Email Notification Drafts -->
+    <section class="bg-white rounded-2xl border border-navy/10 shadow-xs overflow-hidden">
+        <div class="px-6 py-4 border-b border-navy/10 bg-offwhite/50 flex items-center justify-between">
+            <div>
+                <h2 class="font-display font-bold text-base text-navy">Default Email &amp; SMS Notification Drafts</h2>
+                <p class="text-xs text-slate-blue/70">Editable templates used when sending notifications for Programs/Events and Online Meetings. Available placeholders: <code>{member_name}</code>, <code>{title}</code>, <code>{date}</code>, <code>{venue}</code>, <code>{join_url}</code>.</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-gold/15 text-gold-dark text-[11px] font-bold uppercase tracking-wider">Templates</span>
+        </div>
+        <div class="p-6 grid md:grid-cols-2 gap-6">
+            <div class="space-y-3 p-4 rounded-xl bg-offwhite/60 border border-navy/10">
+                <div class="text-xs font-bold uppercase tracking-wider text-navy">Events &amp; Programs Draft</div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Email Subject</label>
+                    <input type="text" name="tpl_event_email_subject" value="{{ old('tpl_event_email_subject', $current['tpl_event_email_subject']) }}" class="w-full px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Email Body</label>
+                    <textarea name="tpl_event_email_body" rows="4" class="w-full px-3 py-2 text-sm">{{ old('tpl_event_email_body', $current['tpl_event_email_body']) }}</textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">SMS Draft</label>
+                    <textarea name="tpl_event_sms_body" rows="2" class="w-full px-3 py-2 text-sm">{{ old('tpl_event_sms_body', $current['tpl_event_sms_body']) }}</textarea>
+                </div>
+            </div>
+
+            <div class="space-y-3 p-4 rounded-xl bg-offwhite/60 border border-navy/10">
+                <div class="text-xs font-bold uppercase tracking-wider text-navy">Online Meetings Draft</div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Email Subject</label>
+                    <input type="text" name="tpl_meeting_email_subject" value="{{ old('tpl_meeting_email_subject', $current['tpl_meeting_email_subject']) }}" class="w-full px-3 py-2 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">Email Body</label>
+                    <textarea name="tpl_meeting_email_body" rows="4" class="w-full px-3 py-2 text-sm">{{ old('tpl_meeting_email_body', $current['tpl_meeting_email_body']) }}</textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-navy mb-1">SMS Draft</label>
+                    <textarea name="tpl_meeting_sms_body" rows="2" class="w-full px-3 py-2 text-sm">{{ old('tpl_meeting_sms_body', $current['tpl_meeting_sms_body']) }}</textarea>
+                </div>
             </div>
         </div>
     </section>
